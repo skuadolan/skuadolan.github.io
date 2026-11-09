@@ -66,7 +66,9 @@ export default defineNuxtConfig({
     apiSecret: '',
     // Public keys (Tersedia di sisi client dan server)
     public: {
-      apiBase: validatedApiBase
+      apiBase: validatedApiBase,
+      supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL || '',
+      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || ''
     }
   },
 

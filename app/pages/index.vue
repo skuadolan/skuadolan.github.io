@@ -1,170 +1,105 @@
 <script setup lang="ts">
+import CommunityHero from '~/components/community/CommunityHero.vue'
+import CommunityStats from '~/components/community/CommunityStats.vue'
+import EventSection from '~/components/community/EventSection.vue'
+import ProjectSection from '~/components/community/ProjectSection.vue'
+import SquadSection from '~/components/community/SquadSection.vue'
+import ResourceSection from '~/components/community/ResourceSection.vue'
+import FaqSection from '~/components/community/FaqSection.vue'
+import JoinModal from '~/components/community/JoinModal.vue'
 import AppButton from '~/components/ui/AppButton.vue'
+import { useCommunity } from '~/composables/useCommunity'
 
 useSeoMeta({
-  title: 'Nuxt Frontend Template | SSR, CSR, and TypeScript',
-  description: 'Template Nuxt 4 dengan dukungan SSR, CSR, TypeScript, dan Tailwind CSS.',
-  ogTitle: 'Nuxt Frontend Template',
-  ogDescription: 'Template Nuxt 4 dengan dukungan SSR, CSR, TypeScript, dan Tailwind CSS.',
+  title: 'Skuad Production | Komunitas Multi-Disiplin Tech, Game Dev & Creative Media',
+  description: 'Wadah kolaborasi terbuka bagi developer, pembuat game, dan kreator 3D di Indonesia. Ikuti workshop, eksplorasi karya kolaborasi, dan bangun proyek bersama.',
+  ogTitle: 'Skuad Production | Komunitas Multi-Disiplin Tech, Game Dev & Creative Media',
+  ogDescription: 'Wadah kolaborasi terbuka bagi developer, pembuat game, dan kreator 3D di Indonesia.',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image'
 })
 
-const appStore = useAppStore()
-const { $dayjs, $swal } = useNuxtApp()
+const { fetchCommunityData, state } = useCommunity()
+const isJoinModalOpen = ref(false)
 
-const currentDate = computed(() => {
-  return $dayjs().format('dddd, DD MMMM YYYY - HH:mm:ss')
+// Fetch data on client mount with caching
+onMounted(() => {
+  fetchCommunityData()
 })
-
-const showSampleAlert = () => {
-  if ($swal) {
-    $swal.fire({
-      title: 'SweetAlert2 Berhasil!',
-      text: 'Package SweetAlert2 berfungsi secara aman di client-side (CSR).',
-      icon: 'success',
-      confirmButtonColor: '#0d6efd'
-    })
-  }
-}
-
-const features = [
-  { name: 'Nuxt 4 / 3 Engine', desc: 'Hybrid rendering (SSR & CSR ready) dengan Nitro.', icon: 'heroicons:bolt-20-solid' },
-  { name: 'Tailwind CSS v3', desc: 'Pre-configured dengan Typography, Forms, & Aspect Ratio.', icon: 'heroicons:paint-brush-20-solid' },
-  { name: 'Bootstrap Color Palette', desc: 'Warna primary, secondary, danger, warning, info, dll terintegrasi.', icon: 'heroicons:swatch-20-solid' },
-  { name: 'Pinia Store', desc: 'State management global yang reaktif & terintegrasi penuh.', icon: 'heroicons:circle-stack-20-solid' },
-  { name: 'VueUse & Nuxt Icon', desc: 'Ratusan utility composition & ribuan SVG icons on-demand.', icon: 'heroicons:sparkles-20-solid' },
-  { name: 'Axios, Dayjs & Swal', desc: 'HTTP client, format tanggal lokal, dan modal dialog siap pakai.', icon: 'heroicons:cube-transparent-20-solid' }
-]
 </script>
 
 <template>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
     <!-- Hero Section -->
-    <section class="text-center py-6 space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
-        <Icon name="heroicons:check-badge-20-solid" class="w-4 h-4" />
-        Nuxt All-Around Template Aktif
-      </div>
+    <CommunityHero @open-join-modal="isJoinModalOpen = true" />
 
-      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
-        Fondasi Frontend Modern
-      </h2>
+    <!-- Live Community Stats -->
+    <CommunityStats />
 
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400">
-        Template all-around siap pakai mendukung SSR & CSR, Tailwind CSS dengan palet Bootstrap, Pinia store, Headless UI, Axios, VueUse, dan Zod.
-      </p>
+    <!-- Events & Meetups Hub -->
+    <EventSection />
 
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
-        <!-- Direct Link to /about -->
-        <NuxtLink to="/about">
-          <AppButton variant="primary" size="md">
+    <!-- Showcase & Hall of Fame -->
+    <ProjectSection />
+
+    <!-- Core Squad Team & Curators -->
+    <SquadSection />
+
+    <!-- Resources & Articles Hub -->
+    <ResourceSection />
+
+    <!-- Interactive FAQ Section -->
+    <FaqSection />
+
+    <!-- Bottom Community Banner CTA -->
+    <section class="rounded-3xl bg-gradient-to-br from-primary via-indigo-600 to-purple-700 p-8 sm:p-12 text-white text-center relative overflow-hidden shadow-xl">
+      <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Siap Berkolaborasi & Merilis Karya Bersama?
+        </h2>
+        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+          Pintu komunitas Skuad Production terbuka bagi siapa pun yang memiliki semangat berkreasi. Mari bangun ekosistem kreatif digital Indonesia yang inklusif dan produktif.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <AppButton
+            variant="secondary"
+            size="lg"
+            class="text-slate-900 bg-white hover:bg-slate-100 font-bold"
+            @click="isJoinModalOpen = true"
+          >
             <template #iconLeft>
-              <Icon name="heroicons:sparkles-20-solid" class="w-4 h-4 mr-2" />
+              <Icon name="heroicons:user-plus-20-solid" class="w-5 h-5 text-primary" />
             </template>
-            Showcase Library (/about)
+            Gabung Sekarang (Gratis)
           </AppButton>
-        </NuxtLink>
-
-        <!-- Direct Link to /admin (CSR SPA mode) -->
-        <NuxtLink to="/admin">
-          <AppButton variant="info" size="md">
-            <template #iconLeft>
-              <Icon name="heroicons:computer-desktop-20-solid" class="w-4 h-4 mr-2" />
-            </template>
-            Admin SPA (/admin)
-          </AppButton>
-        </NuxtLink>
-
-        <AppButton variant="outline" size="md" @click="showSampleAlert">
-          <template #iconLeft>
-            <Icon name="heroicons:bell-20-solid" class="w-4 h-4 mr-2 text-warning" />
-          </template>
-          Test SweetAlert2
-        </AppButton>
-
-        <AppButton variant="outline" size="md" @click="appStore.increment">
-          <template #iconLeft>
-            <Icon name="heroicons:plus-circle-20-solid" class="w-4 h-4 mr-2 text-primary" />
-          </template>
-          Counter Pinia: {{ appStore.counter }}
-        </AppButton>
+        </div>
       </div>
+
+      <!-- Subtle background decoration circles -->
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/10 blur-2xl" />
+      <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-black/10 blur-2xl" />
     </section>
 
-    <!-- Feature Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div
-        v-for="item in features"
-        :key="item.name"
-        class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 shadow-xs space-y-2 hover:border-primary/50 transition"
-      >
-        <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-          <Icon :name="item.icon" class="w-5 h-5" />
-        </div>
-        <h3 class="font-semibold text-base">{{ item.name }}</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{{ item.desc }}</p>
-      </div>
-    </section>
-
-    <!-- Bootstrap Color Palette Preview -->
-    <section class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-base">Palet Warna Format Bootstrap</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Terdaftar di Tailwind CSS config dan siap digunakan langsung.</p>
-        </div>
-        <span class="text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-slate-600 dark:text-slate-300">tailwind.config.ts</span>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 pt-1">
-        <div class="p-3 rounded-lg bg-primary text-white text-center shadow-xs">
-          <span class="block text-xs font-bold">Primary</span>
-          <span class="block text-[10px] opacity-80 font-mono">#0d6efd</span>
-        </div>
-        <div class="p-3 rounded-lg bg-secondary-white text-secondary-black border border-slate-200 dark:border-slate-700 text-center shadow-xs">
-          <span class="block text-xs font-bold">Sec. White</span>
-          <span class="block text-[10px] text-slate-500 font-mono">#f8f9fa</span>
-        </div>
-        <div class="p-3 rounded-lg bg-secondary-black text-secondary-white text-center shadow-xs">
-          <span class="block text-xs font-bold">Sec. Black</span>
-          <span class="block text-[10px] opacity-80 font-mono">#212529</span>
-        </div>
-        <div class="p-3 rounded-lg bg-secondary text-white text-center shadow-xs">
-          <span class="block text-xs font-bold">Secondary</span>
-          <span class="block text-[10px] opacity-80 font-mono">#6c757d</span>
-        </div>
-        <div class="p-3 rounded-lg bg-warning text-slate-900 text-center shadow-xs">
-          <span class="block text-xs font-bold">Warning</span>
-          <span class="block text-[10px] text-slate-800 font-mono">#ffc107</span>
-        </div>
-        <div class="p-3 rounded-lg bg-danger text-white text-center shadow-xs">
-          <span class="block text-xs font-bold">Danger</span>
-          <span class="block text-[10px] opacity-80 font-mono">#dc3545</span>
-        </div>
-        <div class="p-3 rounded-lg bg-info text-slate-900 text-center shadow-xs">
-          <span class="block text-xs font-bold">Info</span>
-          <span class="block text-[10px] text-slate-800 font-mono">#0dcaf0</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- System Info Box -->
-    <section class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+    <!-- Developer & Showcase Quick Navigation -->
+    <section class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-2">
-        <Icon name="heroicons:clock-20-solid" class="w-4 h-4 text-primary" />
-        <ClientOnly>
-          <span>Waktu Sistem (Dayjs): <strong>{{ currentDate }}</strong></span>
-          <template #fallback>
-            <span>Waktu Sistem (Dayjs): <strong class="text-slate-400">Memuat...</strong></span>
-          </template>
-        </ClientOnly>
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span>Skuad Production Web Engine • Nuxt 4 SSG Active</span>
       </div>
-      <div class="flex items-center gap-2">
-        <Icon name="heroicons:check-circle-20-solid" class="w-4 h-4 text-success" />
-        <span>TypeScript Strict & Auto-Import Aktif</span>
+
+      <div class="flex items-center gap-4">
+        <NuxtLink to="/about" class="hover:text-primary transition-colors flex items-center gap-1 font-semibold">
+          <Icon name="heroicons:sparkles-20-solid" class="w-4 h-4 text-primary" />
+          <span>Showcase Primitif UI</span>
+        </NuxtLink>
+        <NuxtLink to="/admin" class="hover:text-primary transition-colors flex items-center gap-1 font-semibold">
+          <Icon name="heroicons:computer-desktop-20-solid" class="w-4 h-4 text-info" />
+          <span>Admin SPA</span>
+        </NuxtLink>
       </div>
     </section>
+
+    <!-- Join Community Modal -->
+    <JoinModal v-model="isJoinModalOpen" />
   </div>
 </template>
