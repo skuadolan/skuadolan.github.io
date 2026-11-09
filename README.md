@@ -112,9 +112,10 @@ diperlukan untuk template ini; tambahkan bila situs membutuhkan sitemap otomatis
 ### Deploy ke GitHub Pages
 
 Workflow `.github/workflows/deploy-pages.yml` menjalankan `npm ci` dan `npm run generate`,
-lalu mengunggah `.output/public` ke GitHub Pages. Aktifkan **Settings → Pages → Build
-and deployment → GitHub Actions** pada repository. Secara default workflow membangun
-untuk URL project `/<nama-repository>/`. Untuk custom domain, tambahkan repository
+lalu mengunggah `.output/public` ke GitHub Pages beserta file `.nojekyll`. Aktifkan **Settings → Pages → Build
+and deployment → GitHub Actions** pada repository. Workflow secara otomatis mendeteksi repository User/Org
+Pages (`*.github.io`) untuk menggunakan `baseURL: '/'`, dan repository project untuk menggunakan
+`baseURL: '/<nama-repository>/'`. Untuk custom domain atau override manual, tambahkan repository
 variable `NUXT_APP_BASE_URL` dengan nilai `/`.
 
 GitHub Pages hanya menyajikan file statis: route harus bisa di-prerender dan server
