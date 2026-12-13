@@ -70,3 +70,19 @@ Daftar aturan bisnis mutlak yang tidak boleh dilanggar dalam kondisi apa pun:
   - `featured` → `active` (Aktor: Admin; Syarat: Rotasi etalase berkala)
   - `active` / `featured` → `archived` (Aktor: Admin; Syarat: Proyek sudah tidak aktif dikembangkan)
 - **Transisi Terlarang:** Proyek yang belum memiliki demo atau repositori publik dilarang diubah statusnya menjadi `featured`.
+
+---
+
+## 6. Halaman Legal Projek Komunitas (Backlog — belum dikerjakan)
+Repo ini menaungi projek-projek komunitas, sehingga halaman legal publik setiap projek di-host di sini (statis, tanpa data BaaS, wajib ikut `npm run generate`).
+
+### A. TargetIn (Android, `com.skuadproduction.targetin.app`)
+Dibutuhkan untuk Google Play Console (formulir Data Safety & kebijakan penghapusan akun). Rute yang direncanakan:
+
+| Rute | Wajib Play karena | Isi minimum |
+| :--- | :--- | :--- |
+| `/targetin/privacy` | App mengumpulkan email akun & memakai AdMob | Data yang dikumpulkan (email akun; data keuangan untuk backup/sync; pesan masukan + email akun + info HP opsional; laporan error worker), tujuan (fungsi app & dukungan), tidak dijual/dibagikan, HTTPS, AdMob/UMP, masa simpan, cara hapus, kontak |
+| `/targetin/hapus-akun` | App bisa membuat akun → wajib ada jalur hapus di luar app | Langkah di app (Pengaturan → Hapus akun → ketik `HAPUS`), jalur manual via email bagi yang sudah tidak punya app, data yang dihapus (akun, data tersinkron, keluarga yang hanya beranggotakan dirinya, laporan masukan) vs yang tidak (data lokal di HP) |
+
+- **Sumber kebenaran isi:** `TargetIn/CONTEXT.md` (§J Feedback, §Dompet, sinkronisasi Supabase) dan teks Kebijakan Privasi di app (`SettingsScreen.kt`). Halaman web wajib konsisten dengan keduanya.
+- **Terbuka (belum diputuskan):** alamat email kontak privasi/hapus akun; masa simpan laporan masukan (usulan: 1 tahun).
