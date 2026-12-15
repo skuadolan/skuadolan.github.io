@@ -86,6 +86,9 @@ export default defineNuxtConfig({
     '/admin/**': { ssr: false },
     // Mode Prerender (SSG) untuk dokumentasi statis & showcase
     '/about': { prerender: true },
+    // Halaman legal TargetIn (wajib publik untuk Google Play)
+    '/targetin/privacy': { prerender: true },
+    '/targetin/hapus-akun': { prerender: true },
     // API proxy/cors headers dengan pembatasan method & headers eksplisit
     '/api/**': {
       cors: true,
