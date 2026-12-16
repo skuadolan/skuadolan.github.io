@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "app/components/site/SiteHeader.vue": {
-    "mtime": 1797390062.3537705,
-    "seen": 1797390445.0092463,
-    "ast_hash": "8affe5d8ff150ccf1af4cf0ebfaf5a10",
+    "mtime": 1797403657.51708,
+    "seen": 1797405408.7929387,
+    "ast_hash": "475da4ce633dece23b6112dbec8ebd4d",
     "semantic_hash": ""
   },
   "app/components/ui/AppButton.vue": {
@@ -228,15 +228,15 @@
     "semantic_hash": ""
   },
   "app/error.vue": {
-    "mtime": 1797166697.9759238,
-    "seen": 1797390445.009256,
-    "ast_hash": "d6cd557e11fb4b5da4df3ba142406dde",
+    "mtime": 1797403565.4039228,
+    "seen": 1797405408.7932472,
+    "ast_hash": "b5a9f8cefe254936c72a68bc97fc0537",
     "semantic_hash": ""
   },
   "app/i18n/messages.ts": {
-    "mtime": 1797390280.4904964,
-    "seen": 1797390445.009257,
-    "ast_hash": "9014937b4862331f309c406f475d1eef",
+    "mtime": 1797405321.6423862,
+    "seen": 1797405408.7932491,
+    "ast_hash": "eec81659ee3759ab4623e3c493e096e9",
     "semantic_hash": ""
   },
   "app/layouts/default.vue": {
@@ -252,15 +252,15 @@
     "semantic_hash": ""
   },
   "app/pages/about.vue": {
-    "mtime": 1797390280.551846,
-    "seen": 1797390445.0092597,
-    "ast_hash": "dd4e394654f3fddf6075e1723a355e3d",
+    "mtime": 1797402970.1776824,
+    "seen": 1797405408.7933197,
+    "ast_hash": "f3e91fa95fb6afeef3af5ce7617d7c8c",
     "semantic_hash": ""
   },
   "app/pages/index.vue": {
-    "mtime": 1797390280.516846,
-    "seen": 1797390445.0092616,
-    "ast_hash": "5b26cd6f441f3745cd4706aa2b4e4f2f",
+    "mtime": 1797402970.177567,
+    "seen": 1797405408.7933211,
+    "ast_hash": "8ae8603d46d05fa5d614cdbe9a687a20",
     "semantic_hash": ""
   },
   "app/pages/product/index.vue": {
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "CONTEXT.md": {
-    "mtime": 1797385965.7503731,
-    "seen": 1797390445.0092936,
-    "ast_hash": "4d2b25f6bb058e339c180a8467d06ddc",
+    "mtime": 1797405321.643516,
+    "seen": 1797405408.7944996,
+    "ast_hash": "5cfd14be24595df157b395be29705d81",
     "semantic_hash": ""
   },
   "README.md": {
@@ -510,27 +510,27 @@
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
-    "mtime": 1797389898.9891286,
-    "seen": 1797390445.0092993,
-    "ast_hash": "0461f554b01cb543a6cc55ddd9313e17",
+    "mtime": 1797405309.8838527,
+    "seen": 1797405408.794647,
+    "ast_hash": "5131e2f70a5b8c091244f58b2708fbc6",
     "semantic_hash": ""
   },
   "public/favicon.svg": {
-    "mtime": 1797389898.989003,
-    "seen": 1797390445.0093007,
-    "ast_hash": "0df216c150cacab842fe74f36c07f62f",
+    "mtime": 1797405309.882452,
+    "seen": 1797405408.7946486,
+    "ast_hash": "b05e5ebae73a028809cf38af07009ea5",
     "semantic_hash": ""
   },
   "public/logo-mark.svg": {
-    "mtime": 1797389898.989172,
-    "seen": 1797390445.0093017,
-    "ast_hash": "5cbda19bd7fcc7d21e8e287acc309cb6",
+    "mtime": 1797405309.8839037,
+    "seen": 1797405408.79465,
+    "ast_hash": "fa43b90026145626cb3c1427ee0ab186",
     "semantic_hash": ""
   },
   "public/products/targetin/icon.svg": {
-    "mtime": 1797389898.99034,
-    "seen": 1797390445.0093029,
-    "ast_hash": "8ce259c5b33c3e6aec82072408018302",
+    "mtime": 1797403546.1192765,
+    "seen": 1797405408.794651,
+    "ast_hash": "ef64732649f45dae188b4ecdb08edb40",
     "semantic_hash": ""
   }
 }

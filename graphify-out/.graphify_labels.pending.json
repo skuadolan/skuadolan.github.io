@@ -13,5 +13,12 @@
   "11": "trial.vue",
   "12": "TODO — skuadolan.github.io (halaman legal TargetIn)",
   "13": "tsconfig.json",
-  "14": "app.vue"
+  "14": "app.vue",
+  "15": "ui.ts",
+  "16": "devDependencies",
+  "17": "EventCard.vue",
+  "18": "AppCard.vue",
+  "19": "AppModal.vue",
+  "20": "JoinModal.vue",
+  "21": "VueUseSection.vue"
 }
