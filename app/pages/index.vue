@@ -1,105 +1,62 @@
 <script setup lang="ts">
-import CommunityHero from '~/components/community/CommunityHero.vue'
-import CommunityStats from '~/components/community/CommunityStats.vue'
-import EventSection from '~/components/community/EventSection.vue'
-import ProjectSection from '~/components/community/ProjectSection.vue'
-import SquadSection from '~/components/community/SquadSection.vue'
-import ResourceSection from '~/components/community/ResourceSection.vue'
-import FaqSection from '~/components/community/FaqSection.vue'
-import JoinModal from '~/components/community/JoinModal.vue'
-import AppButton from '~/components/ui/AppButton.vue'
-import { useCommunity } from '~/composables/useCommunity'
+import ButtonLink from '~/components/site/ButtonLink.vue'
+import PillarGrid from '~/components/site/PillarGrid.vue'
+import ProductCards from '~/components/site/ProductCards.vue'
+import { DISCORD_URL, ROUTES } from '~/utils/site'
+
+const { t } = useSiteLocale()
 
 useSeoMeta({
-  title: 'Skuad Production | Komunitas Multi-Disiplin Tech, Game Dev & Creative Media',
-  description: 'Wadah kolaborasi terbuka bagi developer, pembuat game, dan kreator 3D di Indonesia. Ikuti workshop, eksplorasi karya kolaborasi, dan bangun proyek bersama.',
-  ogTitle: 'Skuad Production | Komunitas Multi-Disiplin Tech, Game Dev & Creative Media',
-  ogDescription: 'Wadah kolaborasi terbuka bagi developer, pembuat game, dan kreator 3D di Indonesia.',
-  ogType: 'website',
-  twitterCard: 'summary_large_image'
-})
-
-const { fetchCommunityData, state } = useCommunity()
-const isJoinModalOpen = ref(false)
-
-// Fetch data on client mount with caching
-onMounted(() => {
-  fetchCommunityData()
+  title: () => t.value.home.seoTitle,
+  description: () => t.value.home.seoDescription,
+  ogTitle: () => t.value.home.seoTitle,
+  ogDescription: () => t.value.home.seoDescription,
+  ogType: 'website'
 })
 </script>
 
 <template>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
-    <!-- Hero Section -->
-    <CommunityHero @open-join-modal="isJoinModalOpen = true" />
-
-    <!-- Live Community Stats -->
-    <CommunityStats />
-
-    <!-- Events & Meetups Hub -->
-    <EventSection />
-
-    <!-- Showcase & Hall of Fame -->
-    <ProjectSection />
-
-    <!-- Core Squad Team & Curators -->
-    <SquadSection />
-
-    <!-- Resources & Articles Hub -->
-    <ResourceSection />
-
-    <!-- Interactive FAQ Section -->
-    <FaqSection />
-
-    <!-- Bottom Community Banner CTA -->
-    <section class="rounded-3xl bg-gradient-to-br from-primary via-indigo-600 to-purple-700 p-8 sm:p-12 text-white text-center relative overflow-hidden shadow-xl">
-      <div class="relative z-10 max-w-2xl mx-auto space-y-4">
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-          Siap Berkolaborasi & Merilis Karya Bersama?
-        </h2>
-        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
-          Pintu komunitas Skuad Production terbuka bagi siapa pun yang memiliki semangat berkreasi. Mari bangun ekosistem kreatif digital Indonesia yang inklusif dan produktif.
-        </p>
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <AppButton
-            variant="secondary"
-            size="lg"
-            class="text-slate-900 bg-white hover:bg-slate-100 font-bold"
-            @click="isJoinModalOpen = true"
-          >
-            <template #iconLeft>
-              <Icon name="heroicons:user-plus-20-solid" class="w-5 h-5 text-primary" />
-            </template>
-            Gabung Sekarang (Gratis)
-          </AppButton>
+  <div>
+    <section class="mx-auto grid max-w-[1120px] items-center gap-10 px-6 pb-16 pt-10 md:grid-cols-[1.2fr_1fr] md:pt-16">
+      <div>
+        <p class="font-display text-lg font-bold text-brand-game-ink dark:text-brand-game-ink-dark">Sekumpulan Arek Dolan</p>
+        <h1 class="mt-3 font-display text-[44px] font-bold leading-[1.05] text-brand-navy dark:text-brand-cream-text md:text-[64px]">
+          {{ t.home.title }}
+        </h1>
+        <p class="mt-5 max-w-[34rem] text-lg leading-relaxed">{{ t.home.lead }}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <ButtonLink :to="ROUTES.products" variant="orange">{{ t.home.seeProducts }}</ButtonLink>
+          <ButtonLink :to="DISCORD_URL" variant="outline">{{ t.common.joinDiscord }}</ButtonLink>
         </div>
       </div>
-
-      <!-- Subtle background decoration circles -->
-      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/10 blur-2xl" />
-      <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-black/10 blur-2xl" />
-    </section>
-
-    <!-- Developer & Showcase Quick Navigation -->
-    <section class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span>Skuad Production Web Engine • Nuxt 4 SSG Active</span>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <NuxtLink to="/about" class="hover:text-primary transition-colors flex items-center gap-1 font-semibold">
-          <Icon name="heroicons:sparkles-20-solid" class="w-4 h-4 text-primary" />
-          <span>Showcase Primitif UI</span>
-        </NuxtLink>
-        <NuxtLink to="/admin" class="hover:text-primary transition-colors flex items-center gap-1 font-semibold">
-          <Icon name="heroicons:computer-desktop-20-solid" class="w-4 h-4 text-info" />
-          <span>Admin SPA</span>
-        </NuxtLink>
+      <div class="flex justify-center">
+        <div class="w-full max-w-[420px] rounded-[40px] bg-brand-yellow-tint p-10 dark:bg-brand-cream">
+          <img src="/logo-mark.svg" alt="" width="340" height="216" class="h-auto w-full rotate-[10deg]">
+        </div>
       </div>
     </section>
 
-    <!-- Join Community Modal -->
-    <JoinModal v-model="isJoinModalOpen" />
+    <section class="bg-white py-16 dark:bg-brand-night-card" aria-labelledby="pillars-title">
+      <div class="mx-auto max-w-[1120px] px-6">
+        <h2 id="pillars-title" class="font-display text-[34px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.pillars.title }}</h2>
+        <p class="mb-8 mt-2 text-lg">{{ t.pillars.lead }}</p>
+        <PillarGrid />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1120px] px-6 py-16" aria-labelledby="products-title">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <h2 id="products-title" class="font-display text-[34px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.home.productsTitle }}</h2>
+        <NuxtLink :to="ROUTES.products" class="inline-flex min-h-11 items-center font-semibold text-brand-link underline underline-offset-4 dark:text-brand-link-dark">
+          {{ t.home.allProducts }}
+        </NuxtLink>
+      </div>
+      <ProductCards />
+      <p class="mt-10">
+        <NuxtLink :to="ROUTES.about" class="inline-flex min-h-11 items-center font-semibold text-brand-link underline underline-offset-4 dark:text-brand-link-dark">
+          {{ t.home.aboutMore }} →
+        </NuxtLink>
+      </p>
+    </section>
   </div>
 </template>

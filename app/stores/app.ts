@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 
 export const useAppStore = defineStore('app', {
   state: () => ({
-    appName: 'Nuxt Frontend Template',
+    appName: 'SKUAD Production',
     isSidebarOpen: false,
     counter: 0
   }),

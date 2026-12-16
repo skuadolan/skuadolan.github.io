@@ -1,6 +1,6 @@
 <template>
   <div>
-    <NuxtLoadingIndicator color="#0d6efd" :height="3" />
+    <NuxtLoadingIndicator color="#EE7F22" :height="3" />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />

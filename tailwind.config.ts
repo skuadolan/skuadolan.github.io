@@ -16,7 +16,46 @@ export default <Partial<Config>>{
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif']
+      },
       colors: {
+        // Palet brand SKUAD Production, turunan logo (CONTEXT.md §7D).
+        // Oranye & kuning bukan untuk teks di atas latar terang (kontras < 4.5:1).
+        brand: {
+          navy: '#1F2E44',
+          'navy-soft': '#24395A',
+          night: '#121A26',
+          'night-card': '#1B2636',
+          'night-line': '#3A4A63',
+          cream: '#FFF8EF',
+          'cream-text': '#F3EDE3',
+          body: '#3D4859',
+          'body-dark': '#C9D2DF',
+          muted: '#5A6578',
+          orange: '#EE7F22',
+          green: '#2E9E6B',
+          blue: '#3B6FD8',
+          yellow: '#FFC23C',
+          link: '#2F5BB8',
+          'link-dark': '#8FB3E8',
+          // Tint kartu per pilar: terang / gelap / aksen teks
+          'it-tint': '#E3ECFB',
+          'it-ink': '#2A55B0',
+          'it-tint-dark': '#1C2C4A',
+          'game-tint': '#FDE6D2',
+          'game-tint-dark': '#3E2A17',
+          'game-ink': '#9A4A0C',
+          'game-ink-dark': '#F2A35E',
+          'explorer-tint': '#DFF3E8',
+          'explorer-tint-dark': '#173A2C',
+          'explorer-ink': '#1D6B47',
+          'explorer-ink-dark': '#7FD4A8',
+          'yellow-tint': '#FFF0C2',
+          'yellow-tint-dark': '#3A3115',
+          'yellow-ink': '#8A5A00'
+        },
         // Palet warna format Bootstrap
         primary: {
           DEFAULT: '#0d6efd',

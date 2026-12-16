@@ -13,15 +13,29 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
-      title: 'Nuxt Frontend Template',
+      title: 'SKUAD Production',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Nuxt all-around frontend template supporting SSR and CSR.' },
+        { name: 'description', content: 'SKUAD (SKumpulan Arek Dolan) Production: produk dari hobi anggota komunitas, dari IT, Game, sampai Explorer.' },
+        { name: 'theme-color', content: '#1F2E44' },
+        // ponytail: URL absolut domain sementara; ganti saat custom domain dipasang (CONTEXT.md §7E)
+        { property: 'og:image', content: 'https://skuadolan.github.io/og-image.png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'SKUAD Production · Dari hobi, jadi karya.' },
+        { property: 'og:site_name', content: 'SKUAD Production' },
+        { name: 'twitter:card', content: 'summary_large_image' },
         { property: 'og:type', content: 'website' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        // ponytail: font dari Google Fonts (request pihak ketiga); self-host bila perlu bebas pihak ketiga
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap' }
       ]
     }
   },
@@ -31,7 +45,10 @@ export default defineNuxtConfig({
 
   // Konfigurasi Nuxt Icon (Server Bundle Local untuk mencegah network hang)
   icon: {
-    serverBundle: 'local'
+    serverBundle: 'local',
+    // Ikon dibundel ke klien dari @iconify-json/heroicons: situs statis tanpa request ke CDN Iconify
+    // (ikon koleksi lain di /trial/** tetap dari CDN Iconify)
+    clientBundle: { scan: true }
   },
 
   // Registrasi Modul Utama
@@ -82,10 +99,19 @@ export default defineNuxtConfig({
         'Referrer-Policy': 'strict-origin-when-cross-origin'
       }
     },
-    // Mode SPA / Client-Side Only (Bebas dari overhead server-rendering)
-    '/admin/**': { ssr: false },
-    // Mode Prerender (SSG) untuk dokumentasi statis & showcase
+    // Situs utama (CONTEXT.md §7A): semua statis
+    '/': { prerender: true },
     '/about': { prerender: true },
+    '/product': { prerender: true },
+    '/product/targetin': { prerender: true },
+    // Halaman legal TargetIn (wajib publik untuk Google Play)
+    '/product/targetin/privacy': { prerender: true },
+    '/product/targetin/delete-account': { prerender: true },
+    // Demo template (noindex, tidak ditautkan dari navigasi publik)
+    '/trial/showcase': { prerender: true },
+    '/trial/library': { prerender: true },
+    // Mode SPA / Client-Side Only (Bebas dari overhead server-rendering)
+    '/trial/admin/**': { ssr: false },
     // API proxy/cors headers dengan pembatasan method & headers eksplisit
     '/api/**': {
       cors: true,

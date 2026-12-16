@@ -1,0 +1,542 @@
+{
+  "app/app.vue": {
+    "mtime": 1797390312.5747118,
+    "seen": 1797390445.0092065,
+    "ast_hash": "227da98046ceea2d262f7e9fbe3cbff9",
+    "semantic_hash": ""
+  },
+  "app/components/community/CommunityHero.vue": {
+    "mtime": 1797166697.9751062,
+    "seen": 1797390445.0092113,
+    "ast_hash": "b5a23fbdd2e828efc29879d9259a4446",
+    "semantic_hash": ""
+  },
+  "app/components/community/CommunityStats.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092134,
+    "ast_hash": "2f457375476aea9cbddc4da651c5eec2",
+    "semantic_hash": ""
+  },
+  "app/components/community/EventCard.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092144,
+    "ast_hash": "cfb9e33d91999f2d18037c2248b234c2",
+    "semantic_hash": ""
+  },
+  "app/components/community/EventSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092156,
+    "ast_hash": "bae432b4027bca439594e99ed558b5f0",
+    "semantic_hash": ""
+  },
+  "app/components/community/FaqSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092163,
+    "ast_hash": "bfd72353e0c06eaae2ba5bb1b0578dd3",
+    "semantic_hash": ""
+  },
+  "app/components/community/JoinModal.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092173,
+    "ast_hash": "d7684e7796f50671915a63f4befc5d1c",
+    "semantic_hash": ""
+  },
+  "app/components/community/ProjectCard.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.009218,
+    "ast_hash": "fb75bf75be2eeaf9192f09afde4667f9",
+    "semantic_hash": ""
+  },
+  "app/components/community/ProjectSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092192,
+    "ast_hash": "859ed4f91e2e32cfd79f3e4a383b47ea",
+    "semantic_hash": ""
+  },
+  "app/components/community/ResourceCard.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092201,
+    "ast_hash": "b4c8401d2416710074ca527aaae9d385",
+    "semantic_hash": ""
+  },
+  "app/components/community/ResourceSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.009221,
+    "ast_hash": "d6ee916b9e6f197efa00351662a6bf03",
+    "semantic_hash": ""
+  },
+  "app/components/community/SquadCard.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.009222,
+    "ast_hash": "2b44508fe6eb227ab6ed25f6c09c7b5c",
+    "semantic_hash": ""
+  },
+  "app/components/community/SquadSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.009223,
+    "ast_hash": "a435cdfb3b2cd3d7cb68a65ade7f270e",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/AxiosSection.vue": {
+    "mtime": 1797166697.9751468,
+    "seen": 1797390445.0092237,
+    "ast_hash": "b9c9584435919e0d8af0c7c6f15196b0",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/HeadlessSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092247,
+    "ast_hash": "8186e366c14e14a15cb3ed411ed60e82",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/PiniaSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.009226,
+    "ast_hash": "a04668fb43d225d7a08877652b0f41fa",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/PluginsSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092268,
+    "ast_hash": "320eb3474cdb6d962bcb7966716ca9d9",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/SwiperSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092278,
+    "ast_hash": "3ade0ad5027b0e13c066042fe6b393c7",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/TailwindSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.009237,
+    "ast_hash": "9a95b60f41890e98bbec289ffae9a952",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/VueUseSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092378,
+    "ast_hash": "5ab92a5548faa16c36ac4ff697340ffc",
+    "semantic_hash": ""
+  },
+  "app/components/showcase/ZodSection.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092387,
+    "ast_hash": "1410a052cbbc16db65b3a60bd412bb10",
+    "semantic_hash": ""
+  },
+  "app/components/site/Breadcrumb.vue": {
+    "mtime": 1797390280.567846,
+    "seen": 1797390445.0092394,
+    "ast_hash": "b28bc2c8e76ee5cdd27ec7e5426de429",
+    "semantic_hash": ""
+  },
+  "app/components/site/ButtonLink.vue": {
+    "mtime": 1797390053.516314,
+    "seen": 1797390445.0092409,
+    "ast_hash": "12deeba225fca05d7bf9f551680e80b1",
+    "semantic_hash": ""
+  },
+  "app/components/site/LegalPage.vue": {
+    "mtime": 1797390299.274896,
+    "seen": 1797390445.0092418,
+    "ast_hash": "fd1018be51259d841ea4f9f5644600d2",
+    "semantic_hash": ""
+  },
+  "app/components/site/LegalSection.vue": {
+    "mtime": 1797390299.292896,
+    "seen": 1797390445.0092425,
+    "ast_hash": "0cd62df2bbfd8c492c1b08919ede699e",
+    "semantic_hash": ""
+  },
+  "app/components/site/PillarGrid.vue": {
+    "mtime": 1797390422.6559553,
+    "seen": 1797390445.0092437,
+    "ast_hash": "689e9be20ea9ddada36fce71a1b4f8f4",
+    "semantic_hash": ""
+  },
+  "app/components/site/ProductCards.vue": {
+    "mtime": 1797390086.205381,
+    "seen": 1797390445.0092447,
+    "ast_hash": "1497081c30af30ff0ec5aa33c44793b2",
+    "semantic_hash": ""
+  },
+  "app/components/site/SiteFooter.vue": {
+    "mtime": 1797390086.1543808,
+    "seen": 1797390445.0092456,
+    "ast_hash": "37fb83cc34958f391b6454d5e5faf277",
+    "semantic_hash": ""
+  },
+  "app/components/site/SiteHeader.vue": {
+    "mtime": 1797405660.4315715,
+    "seen": 1797405740.401132,
+    "ast_hash": "aa39311a5172a7d57c56a6e3e3867254",
+    "semantic_hash": ""
+  },
+  "app/components/ui/AppButton.vue": {
+    "mtime": 1797166697.975533,
+    "seen": 1797390445.0092475,
+    "ast_hash": "b231e2590e2322963209a60c0d528d88",
+    "semantic_hash": ""
+  },
+  "app/components/ui/AppCard.vue": {
+    "mtime": 1797166697.9758217,
+    "seen": 1797390445.0092485,
+    "ast_hash": "e25502cfac750907544fba47e4c7e35d",
+    "semantic_hash": ""
+  },
+  "app/components/ui/AppInput.vue": {
+    "mtime": 1797166697.9758217,
+    "seen": 1797390445.0092492,
+    "ast_hash": "c755e6cc940d945d97ec13482f902af7",
+    "semantic_hash": ""
+  },
+  "app/components/ui/AppModal.vue": {
+    "mtime": 1797166697.9758217,
+    "seen": 1797390445.0092502,
+    "ast_hash": "6f64e93c0b70253ffc290758bbe4349d",
+    "semantic_hash": ""
+  },
+  "app/composables/useApi.ts": {
+    "mtime": 1797166697.9758217,
+    "seen": 1797390445.009251,
+    "ast_hash": "96bfb926e778e236a2deb266368231e0",
+    "semantic_hash": ""
+  },
+  "app/composables/useCommunity.ts": {
+    "mtime": 1797166697.9759238,
+    "seen": 1797390445.0092518,
+    "ast_hash": "1ae3cd69f9d69173ee0ebcb0ebfc2e7a",
+    "semantic_hash": ""
+  },
+  "app/composables/useSiteLocale.ts": {
+    "mtime": 1797389980.2611787,
+    "seen": 1797390445.009253,
+    "ast_hash": "9aced9591f23555341acd563f11b1220",
+    "semantic_hash": ""
+  },
+  "app/content/targetin.ts": {
+    "mtime": 1797390062.3539286,
+    "seen": 1797390445.0092542,
+    "ast_hash": "a46cbaa045fbc19098a577262ad656e4",
+    "semantic_hash": ""
+  },
+  "app/data/communityFallback.ts": {
+    "mtime": 1797166697.9759238,
+    "seen": 1797390445.009255,
+    "ast_hash": "74a52742534dd2fe3f5a44864e1ce494",
+    "semantic_hash": ""
+  },
+  "app/error.vue": {
+    "mtime": 1797403565.4039228,
+    "seen": 1797405408.7932472,
+    "ast_hash": "b5a9f8cefe254936c72a68bc97fc0537",
+    "semantic_hash": ""
+  },
+  "app/i18n/messages.ts": {
+    "mtime": 1797405321.6423862,
+    "seen": 1797405408.7932491,
+    "ast_hash": "eec81659ee3759ab4623e3c493e096e9",
+    "semantic_hash": ""
+  },
+  "app/layouts/default.vue": {
+    "mtime": 1797390280.490609,
+    "seen": 1797390445.009258,
+    "ast_hash": "c4fd21fddfd1ea69bd593440c3f33562",
+    "semantic_hash": ""
+  },
+  "app/layouts/trial.vue": {
+    "mtime": 1797389876.627233,
+    "seen": 1797390445.0092587,
+    "ast_hash": "fd3e56f275c591fa7db0b2fdd556d44c",
+    "semantic_hash": ""
+  },
+  "app/pages/about.vue": {
+    "mtime": 1797402970.1776824,
+    "seen": 1797405408.7933197,
+    "ast_hash": "f3e91fa95fb6afeef3af5ce7617d7c8c",
+    "semantic_hash": ""
+  },
+  "app/pages/index.vue": {
+    "mtime": 1797402970.177567,
+    "seen": 1797405408.7933211,
+    "ast_hash": "8ae8603d46d05fa5d614cdbe9a687a20",
+    "semantic_hash": ""
+  },
+  "app/pages/product/index.vue": {
+    "mtime": 1797390280.5348458,
+    "seen": 1797390445.0092623,
+    "ast_hash": "2cf266cb339627843d41f3a20b8dcab3",
+    "semantic_hash": ""
+  },
+  "app/pages/product/targetin/delete-account.vue": {
+    "mtime": 1797390299.328896,
+    "seen": 1797390445.009263,
+    "ast_hash": "2ca9146969033dacab6f6e30c78c0a6d",
+    "semantic_hash": ""
+  },
+  "app/pages/product/targetin/index.vue": {
+    "mtime": 1797390422.6560352,
+    "seen": 1797390445.0092642,
+    "ast_hash": "0113ba691375ea70711232cfcb823f15",
+    "semantic_hash": ""
+  },
+  "app/pages/product/targetin/privacy.vue": {
+    "mtime": 1797390299.309896,
+    "seen": 1797390445.009265,
+    "ast_hash": "b113726e1a8ce64decf81bdea04d0a30",
+    "semantic_hash": ""
+  },
+  "app/pages/trial/admin/index.vue": {
+    "mtime": 1797389884.7944355,
+    "seen": 1797390445.009266,
+    "ast_hash": "fa8b9d27e4c4081bbbae190d2a256c54",
+    "semantic_hash": ""
+  },
+  "app/pages/trial/library.vue": {
+    "mtime": 1797389884.794497,
+    "seen": 1797390445.0092666,
+    "ast_hash": "07b219ffa016062b426a84fc8f84fde6",
+    "semantic_hash": ""
+  },
+  "app/pages/trial/showcase.vue": {
+    "mtime": 1797389884.7943206,
+    "seen": 1797390445.0092676,
+    "ast_hash": "377b8dec3e8db4807df1e5b33b8b8a72",
+    "semantic_hash": ""
+  },
+  "app/plugins/axios.ts": {
+    "mtime": 1797166697.976299,
+    "seen": 1797390445.0092685,
+    "ast_hash": "79f5a8621119e1e58efd3e71af9f04a8",
+    "semantic_hash": ""
+  },
+  "app/plugins/dayjs.ts": {
+    "mtime": 1797166697.976397,
+    "seen": 1797390445.0092692,
+    "ast_hash": "e16d9a6bf031086dace832b8af8355ea",
+    "semantic_hash": ""
+  },
+  "app/plugins/locale.client.ts": {
+    "mtime": 1797389980.2791786,
+    "seen": 1797390445.0092702,
+    "ast_hash": "edf1efb3f0d8cc1ac4ea8e5fa645d503",
+    "semantic_hash": ""
+  },
+  "app/plugins/sweetalert2.client.ts": {
+    "mtime": 1797166697.976397,
+    "seen": 1797390445.0092711,
+    "ast_hash": "8bd44614c5b225689a7f96e9901f3f79",
+    "semantic_hash": ""
+  },
+  "app/stores/app.ts": {
+    "mtime": 1797390312.5728478,
+    "seen": 1797390445.009272,
+    "ast_hash": "1c72b0de6c40cff9bceafb1b6afad3d5",
+    "semantic_hash": ""
+  },
+  "app/types/api.ts": {
+    "mtime": 1797166697.976397,
+    "seen": 1797390445.0092728,
+    "ast_hash": "cc54e54314bcb93e305d1349a38ea339",
+    "semantic_hash": ""
+  },
+  "app/types/community.ts": {
+    "mtime": 1797166697.976488,
+    "seen": 1797390445.0092735,
+    "ast_hash": "1a75c75840ae05a2191c6bd73daae7d5",
+    "semantic_hash": ""
+  },
+  "app/types/index.ts": {
+    "mtime": 1797166697.976488,
+    "seen": 1797390445.0092747,
+    "ast_hash": "1538f7f17c652cb12e649f6731da4280",
+    "semantic_hash": ""
+  },
+  "app/types/navigation.ts": {
+    "mtime": 1797166697.976488,
+    "seen": 1797390445.0092754,
+    "ast_hash": "87a434b62366db6c9bc8310a80169d81",
+    "semantic_hash": ""
+  },
+  "app/types/ui.ts": {
+    "mtime": 1797166697.976488,
+    "seen": 1797390445.0092766,
+    "ast_hash": "381df87ef2b6fbed5535af69ff2df756",
+    "semantic_hash": ""
+  },
+  "app/utils/cn.ts": {
+    "mtime": 1797166697.976488,
+    "seen": 1797390445.0092776,
+    "ast_hash": "3ec088b8ab0f8fade77d2a89135ac0ab",
+    "semantic_hash": ""
+  },
+  "app/utils/locale.ts": {
+    "mtime": 1797389931.9931014,
+    "seen": 1797390445.0092785,
+    "ast_hash": "a28dd40cb34425b431da7673d0a2a268",
+    "semantic_hash": ""
+  },
+  "app/utils/site.ts": {
+    "mtime": 1797390053.5563142,
+    "seen": 1797390445.0092793,
+    "ast_hash": "62a860cfd900d4bd80020634e62a1993",
+    "semantic_hash": ""
+  },
+  "nuxt.config.ts": {
+    "mtime": 1797405688.8403938,
+    "seen": 1797405740.402299,
+    "ast_hash": "8c28546ca082518f6d093f95e921100c",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797405612.677735,
+    "seen": 1797405740.4023001,
+    "ast_hash": "6fdb8c7824beff5cd1e6b7dfa8366cc2",
+    "semantic_hash": ""
+  },
+  "tailwind.config.ts": {
+    "mtime": 1797390422.6558464,
+    "seen": 1797390445.009282,
+    "ast_hash": "05ef6660a11927c379a63db32e72555b",
+    "semantic_hash": ""
+  },
+  "test/unit/components/AppButton.test.ts": {
+    "mtime": 1797166697.978099,
+    "seen": 1797390445.0092828,
+    "ast_hash": "7024c7fc3551a02ccfbe1b7f63a6ca64",
+    "semantic_hash": ""
+  },
+  "test/unit/components/AppInput.test.ts": {
+    "mtime": 1797166697.9781418,
+    "seen": 1797390445.0092835,
+    "ast_hash": "a44e6beef5d6ba5b5804773c21e93348",
+    "semantic_hash": ""
+  },
+  "test/unit/components/EventCard.test.ts": {
+    "mtime": 1797166697.9781418,
+    "seen": 1797390445.0092845,
+    "ast_hash": "c559ff5f4bca40e3a1367addc613cdf0",
+    "semantic_hash": ""
+  },
+  "test/unit/components/ProjectCard.test.ts": {
+    "mtime": 1797166697.9781418,
+    "seen": 1797390445.0092854,
+    "ast_hash": "ac09c02d364b35bd8bff226bb34b6bee",
+    "semantic_hash": ""
+  },
+  "test/unit/composables/useApi.test.ts": {
+    "mtime": 1797166697.9781418,
+    "seen": 1797390445.0092864,
+    "ast_hash": "0557543476a45e15e60c4904c20f2f20",
+    "semantic_hash": ""
+  },
+  "test/unit/composables/useCommunity.test.ts": {
+    "mtime": 1797166697.9782827,
+    "seen": 1797390445.009287,
+    "ast_hash": "b42fd5e985cc9e156878a44bb54cbdcd",
+    "semantic_hash": ""
+  },
+  "test/unit/schemas/zod.test.ts": {
+    "mtime": 1797166697.9782827,
+    "seen": 1797390445.0092885,
+    "ast_hash": "b7b6342f25dacf5504cb5e0c71ca174a",
+    "semantic_hash": ""
+  },
+  "test/unit/stores/app.test.ts": {
+    "mtime": 1797390312.5738328,
+    "seen": 1797390445.0092893,
+    "ast_hash": "810a1b79c3ea6732488d0da2d2eb65e9",
+    "semantic_hash": ""
+  },
+  "test/unit/utils/locale.test.ts": {
+    "mtime": 1797390312.5790424,
+    "seen": 1797390445.00929,
+    "ast_hash": "ae15bd2ffada1199a4ba95a38577d82e",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797166697.9782827,
+    "seen": 1797390445.0092907,
+    "ast_hash": "99d8d7543e8bac462160e11d33e5146e",
+    "semantic_hash": ""
+  },
+  "vitest.config.ts": {
+    "mtime": 1797166697.9782827,
+    "seen": 1797390445.009292,
+    "ast_hash": "cac946ed81b6c8c9796c90330f6b826b",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy-pages.yml": {
+    "mtime": 1797166697.9748108,
+    "seen": 1797390445.0092926,
+    "ast_hash": "2cc0dd8e5e52c5ebb490029c1ec94b42",
+    "semantic_hash": ""
+  },
+  "CONTEXT.md": {
+    "mtime": 1797405494.6694028,
+    "seen": 1797405740.4027379,
+    "ast_hash": "81059a4d9fb7870520f03f7e53a50b7a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797405494.6691809,
+    "seen": 1797405740.4027393,
+    "ast_hash": "5fbf0e38def007c7e9f4dd55ef6bb03c",
+    "semantic_hash": ""
+  },
+  "TODO.md": {
+    "mtime": 1797390428.9954786,
+    "seen": 1797390445.0092957,
+    "ast_hash": "339daab6011805af025b2609c6dbbd96",
+    "semantic_hash": ""
+  },
+  "public/app-ads.txt": {
+    "mtime": 1797309861.0707266,
+    "seen": 1797390445.0092964,
+    "ast_hash": "1c95cf48d8c5eda9a5cdbbba0fa71ed8",
+    "semantic_hash": ""
+  },
+  "public/robots.txt": {
+    "mtime": 1797389910.8269482,
+    "seen": 1797390445.0092974,
+    "ast_hash": "f7e5eb320a77c5b36c731e7b2f42949e",
+    "semantic_hash": ""
+  },
+  "icon_skuad.png": {
+    "mtime": 1794723122.7001588,
+    "seen": 1797390445.009298,
+    "ast_hash": "99cb329e97a7244312eb386ad48d42ed",
+    "semantic_hash": ""
+  },
+  "public/apple-touch-icon.png": {
+    "mtime": 1797405309.8838527,
+    "seen": 1797405408.794647,
+    "ast_hash": "5131e2f70a5b8c091244f58b2708fbc6",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1797405309.882452,
+    "seen": 1797405408.7946486,
+    "ast_hash": "b05e5ebae73a028809cf38af07009ea5",
+    "semantic_hash": ""
+  },
+  "public/logo-mark.svg": {
+    "mtime": 1797405309.8839037,
+    "seen": 1797405408.79465,
+    "ast_hash": "fa43b90026145626cb3c1427ee0ab186",
+    "semantic_hash": ""
+  },
+  "public/products/targetin/icon.svg": {
+    "mtime": 1797403546.1192765,
+    "seen": 1797405408.794651,
+    "ast_hash": "ef64732649f45dae188b4ecdb08edb40",
+    "semantic_hash": ""
+  },
+  "public/og-image.png": {
+    "mtime": 1797405676.6393406,
+    "seen": 1797405740.4029512,
+    "ast_hash": "a1b36ac3f27d2aaf43642f2a8b67aa00",
+    "semantic_hash": ""
+  }
+}
