@@ -85,7 +85,7 @@ Dibutuhkan untuk Google Play Console (formulir Data Safety & kebijakan penghapus
 | `/product/targetin/delete-account` | App bisa membuat akun → wajib ada jalur hapus di luar app | Langkah di app (Pengaturan → Hapus akun → ketik `HAPUS`), jalur manual via email bagi yang sudah tidak punya app, data yang dihapus (akun, data tersinkron, keluarga yang hanya beranggotakan dirinya, laporan masukan) vs yang tidak (data lokal di HP) |
 
 - **Sumber kebenaran isi:** `TargetIn/CONTEXT.md` (§J Feedback, §Dompet, sinkronisasi Supabase) dan teks Kebijakan Privasi di app (`SettingsScreen.kt`). Halaman web wajib konsisten dengan keduanya.
-- **Status:** halaman dibuat di `app/pages/targetin/privacy.vue` & `hapus-akun.vue` (prerender di `nuxt.config.ts`), `public/app-ads.txt` berisi publisher AdMob TargetIn.
+- **Status:** halaman dibuat di `app/pages/product/targetin/privacy.vue` & `delete-account.vue`, teks dua bahasa di `app/content/targetin.ts` (prerender di `nuxt.config.ts`), `public/app-ads.txt` berisi publisher AdMob TargetIn.
 - **Diputuskan (2026-12-15):** email kontak privasi/hapus akun = `skuadproduction@gmail.com` (publik di halaman). Permintaan hapus via email diproses maks. 30 hari, verifikasi dari alamat pengirim = email akun Google.
 - **Masa simpan:** data akun & laporan masukan disimpan sampai akun dihapus (belum ada penghapusan otomatis berkala).
 - **Pindah rute (2026-12-16):** `/targetin/privacy` → `/product/targetin/privacy`, `/targetin/hapus-akun` → `/product/targetin/delete-account`. Aman karena URL lama belum tayang & belum didaftarkan di Play Console. URL yang didaftarkan ke Play = versi default (Indonesia, tanpa `?lang`).

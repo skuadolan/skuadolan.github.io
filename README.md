@@ -38,12 +38,13 @@ Template frontend serbaguna berbasis Nuxt (Vue 3) yang telah disiapkan untuk men
 │   ├── composables/
 │   │   └── useApi.ts              # Native Nuxt fetch wrapper (useApiFetch & $apiClient)
 │   ├── layouts/
-│   │   └── default.vue            # Layout global (Navbar, theme switcher, footer, SSR/CSR badge)
+│   │   ├── default.vue            # Layout situs SKUAD Production (header, footer, ID/EN, tema)
+│   │   └── trial.vue              # Layout demo template (label DEMO, noindex)
 │   ├── pages/
-│   │   ├── index.vue              # Halaman Beranda (/)
-│   │   ├── about.vue              # Halaman Showcase Modular (/about)
-│   │   └── admin/
-│   │       └── index.vue          # Halaman Admin Dashboard CSR Only (/admin)
+│   │   ├── index.vue              # Beranda (/)
+│   │   ├── about.vue              # Tentang SKUAD (/about)
+│   │   ├── product/               # /product, /product/targetin, halaman legal TargetIn
+│   │   └── trial/                 # Demo template: /trial/showcase, /trial/library, /trial/admin (CSR)
 │   ├── plugins/
 │   │   ├── axios.ts               # Setup Axios client & interceptor
 │   │   ├── dayjs.ts               # Plugin Day.js & locale
@@ -75,7 +76,7 @@ Template frontend serbaguna berbasis Nuxt (Vue 3) yang telah disiapkan untuk men
 - **CSR (SPA Mode):** Atur route tertentu melalui `routeRules` pada [nuxt.config.ts](file:///home/wannacry021/Public/Project/Skuad/frontend-nuxtjs/nuxt.config.ts):
   ```ts
   routeRules: {
-    '/admin/**': { ssr: false },   // Route ini akan menjadi Client-Side Only (SPA)
+    '/trial/admin/**': { ssr: false },   // Route ini akan menjadi Client-Side Only (SPA)
     '/static/**': { prerender: true } // Route ini akan di-prerender saat build (SSG)
   }
   ```
@@ -105,6 +106,7 @@ npm run generate
 
 Nuxt sudah menyediakan `useSeoMeta()` dan `useHead()` secara native. Atur metadata
 unik per halaman (contoh di `app/pages/index.vue` dan `app/pages/about.vue`).
+Teks dua bahasa (id/en via `?lang=`) ada di `app/i18n/messages.ts` dan `app/content/`.
 Untuk SEO produksi, ganti judul/deskripsi contoh dan tambahkan URL publik/canonical
 serta gambar Open Graph sesuai domain situs. Paket sitemap/robots terpisah belum
 diperlukan untuk template ini; tambahkan bila situs membutuhkan sitemap otomatis.
