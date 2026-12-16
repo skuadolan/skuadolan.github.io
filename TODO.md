@@ -26,10 +26,20 @@ Rujukan: `CONTEXT.md` §7. Desain logo: https://claude.ai/artifact/1Q81tp7FwZpP4
 - [x] Teks halaman legal versi `en` + catatan "versi Indonesia yang berlaku"
 - [x] Token warna terang & gelap dari palet logo; tombol/tautan ≥ 44px; kontras WCAG AA di kedua tema; responsif di HP
 - [x] Verifikasi: `npm run typecheck` · `npm run test` · `npm run generate` (cek semua rute ada di hasil build, `/trial/**` ber-`noindex`)
-- [ ] Merge `docs/targetin-legal-pages` → `main` dan push (**hanya setelah pengguna setuju eksplisit**), tunggu GitHub Actions deploy
+- [x] Merge `docs/targetin-legal-pages` → `main` (PR #1, 2026-12-16), deploy GitHub Actions selesai
 
 ## Setelah deploy
-- [ ] Cek URL publik `/product/targetin/privacy` & `/product/targetin/delete-account` bisa dibuka tanpa login (juga dengan `?lang=en`)
-- [ ] Cek `app-ads.txt` bisa diakses di root domain
-- [ ] Masukkan kedua URL di Konsol Play → App content (Privacy policy, Delete account) dan Data Safety
+- [x] Cek URL publik `/product/targetin/privacy/` & `/product/targetin/delete-account/` → 200 tanpa login (2026-12-16; tanpa `/` di akhir → 301). Versi `?lang=en` belum dicek
+- [x] Cek `app-ads.txt` bisa diakses di root domain (200)
+- [ ] Masukkan kedua URL di Konsol Play → App content (Privacy policy, Delete account) dan Data Safety (URL hapus akun sudah diisi di Data Safety, pakai `/` di akhir)
 - [ ] Update `CONTEXT.md` §6: centang item yang sudah selesai, dan catat alamat email kontak yang dipakai
+
+## Miss: TargetIn sekarang juga login email + sandi (ditemukan 2026-12-16)
+TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirmasi & reset sandi lewat Brevo). Kedua halaman masih menulis login **Google saja**. Perbaiki sebelum review Play, supaya cocok dengan app & isian Keamanan Data.
+- [x] `/product/targetin/delete-account`: Cara 1 "masuk dengan akun Google" → "masuk dengan akunmu (Google atau email)"; Cara 2 "dari alamat email akun Google" → "dari alamat email akun TargetIn-mu"; "Akun TargetIn (login Google)" → "Akun TargetIn (Google atau email + sandi)"
+- [x] `/product/targetin/privacy`: tambah "Daftar/masuk dengan email: email, nama, sandi (disimpan ter-hash oleh Supabase Auth, kami tidak bisa melihatnya)"
+- [x] `/product/targetin/privacy`: tambah pemroses pihak ketiga **Brevo** (mengirim email konfirmasi & reset sandi; menerima alamat email) dan **Supabase** (penyimpanan akun & data sinkron)
+- [x] Versi `en` kedua halaman ikut diperbarui
+- [ ] Samakan dengan teks Kebijakan Privasi di app (`TargetIn/.../SettingsScreen.kt`) bila di sana juga hanya menyebut Google
+- [x] Verifikasi: `npm run typecheck` · `npm run test` · `npm run generate`, lalu commit + push (**hanya setelah pengguna setuju**)
+
