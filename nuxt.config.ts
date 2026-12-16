@@ -19,6 +19,13 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'SKUAD (SKumpulan Arek Dolan) Production: produk dari hobi anggota komunitas, dari IT, Game, sampai Explorer.' },
         { name: 'theme-color', content: '#1F2E44' },
+        // ponytail: URL absolut domain sementara; ganti saat custom domain dipasang (CONTEXT.md §7E)
+        { property: 'og:image', content: 'https://skuadolan.github.io/og-image.png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'SKUAD Production · Dari hobi, jadi karya.' },
+        { property: 'og:site_name', content: 'SKUAD Production' },
+        { name: 'twitter:card', content: 'summary_large_image' },
         { property: 'og:type', content: 'website' }
       ],
       link: [
@@ -38,7 +45,10 @@ export default defineNuxtConfig({
 
   // Konfigurasi Nuxt Icon (Server Bundle Local untuk mencegah network hang)
   icon: {
-    serverBundle: 'local'
+    serverBundle: 'local',
+    // Ikon dibundel ke klien dari @iconify-json/heroicons: situs statis tanpa request ke CDN Iconify
+    // (ikon koleksi lain di /trial/** tetap dari CDN Iconify)
+    clientBundle: { scan: true }
   },
 
   // Registrasi Modul Utama

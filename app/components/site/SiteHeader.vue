@@ -75,7 +75,8 @@ const iconButton = 'inline-flex h-11 min-w-11 items-center justify-center rounde
           </template>
         </ClientOnly>
 
-        <ButtonLink :to="DISCORD_URL" variant="navy" size="md">
+        <!-- Disembunyikan di HP agar header 2 baris; CTA Discord ada di konten halaman -->
+        <ButtonLink :to="DISCORD_URL" variant="navy" size="md" class="hidden sm:inline-flex">
           {{ t.common.joinDiscord }}
         </ButtonLink>
       </nav>

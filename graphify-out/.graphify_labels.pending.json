@@ -20,5 +20,6 @@
   "18": "AppCard.vue",
   "19": "AppModal.vue",
   "20": "JoinModal.vue",
-  "21": "VueUseSection.vue"
+  "21": "HeadlessSection.vue",
+  "22": "ButtonLink.vue"
 }

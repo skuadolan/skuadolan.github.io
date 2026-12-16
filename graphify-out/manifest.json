@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "app/components/site/SiteHeader.vue": {
-    "mtime": 1797403657.51708,
-    "seen": 1797405408.7929387,
-    "ast_hash": "475da4ce633dece23b6112dbec8ebd4d",
+    "mtime": 1797405660.4315715,
+    "seen": 1797405740.401132,
+    "ast_hash": "aa39311a5172a7d57c56a6e3e3867254",
     "semantic_hash": ""
   },
   "app/components/ui/AppButton.vue": {
@@ -384,15 +384,15 @@
     "semantic_hash": ""
   },
   "nuxt.config.ts": {
-    "mtime": 1797389910.8361468,
-    "seen": 1797390445.0092802,
-    "ast_hash": "d5e2e2042e7596be375355e686977a10",
+    "mtime": 1797405688.8403938,
+    "seen": 1797405740.402299,
+    "ast_hash": "8c28546ca082518f6d093f95e921100c",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797166697.9767594,
-    "seen": 1797390445.0092814,
-    "ast_hash": "4334b33f33f4b5779436555433b42695",
+    "mtime": 1797405612.677735,
+    "seen": 1797405740.4023001,
+    "ast_hash": "6fdb8c7824beff5cd1e6b7dfa8366cc2",
     "semantic_hash": ""
   },
   "tailwind.config.ts": {
@@ -474,15 +474,15 @@
     "semantic_hash": ""
   },
   "CONTEXT.md": {
-    "mtime": 1797405321.643516,
-    "seen": 1797405408.7944996,
-    "ast_hash": "5cfd14be24595df157b395be29705d81",
+    "mtime": 1797405494.6694028,
+    "seen": 1797405740.4027379,
+    "ast_hash": "81059a4d9fb7870520f03f7e53a50b7a",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797166697.9748108,
-    "seen": 1797390445.0092945,
-    "ast_hash": "016fa086c6e90768768718e4e6250b6c",
+    "mtime": 1797405494.6691809,
+    "seen": 1797405740.4027393,
+    "ast_hash": "5fbf0e38def007c7e9f4dd55ef6bb03c",
     "semantic_hash": ""
   },
   "TODO.md": {
@@ -531,6 +531,12 @@
     "mtime": 1797403546.1192765,
     "seen": 1797405408.794651,
     "ast_hash": "ef64732649f45dae188b4ecdb08edb40",
+    "semantic_hash": ""
+  },
+  "public/og-image.png": {
+    "mtime": 1797405676.6393406,
+    "seen": 1797405740.4029512,
+    "ast_hash": "a1b36ac3f27d2aaf43642f2a8b67aa00",
     "semantic_hash": ""
   }
 }
