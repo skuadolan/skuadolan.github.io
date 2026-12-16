@@ -81,10 +81,53 @@ Dibutuhkan untuk Google Play Console (formulir Data Safety & kebijakan penghapus
 
 | Rute | Wajib Play karena | Isi minimum |
 | :--- | :--- | :--- |
-| `/targetin/privacy` | App mengumpulkan email akun & memakai AdMob | Data yang dikumpulkan (email akun; data keuangan untuk backup/sync; pesan masukan + email akun + info HP opsional; laporan error worker), tujuan (fungsi app & dukungan), tidak dijual/dibagikan, HTTPS, AdMob/UMP, masa simpan, cara hapus, kontak |
-| `/targetin/hapus-akun` | App bisa membuat akun → wajib ada jalur hapus di luar app | Langkah di app (Pengaturan → Hapus akun → ketik `HAPUS`), jalur manual via email bagi yang sudah tidak punya app, data yang dihapus (akun, data tersinkron, keluarga yang hanya beranggotakan dirinya, laporan masukan) vs yang tidak (data lokal di HP) |
+| `/product/targetin/privacy` | App mengumpulkan email akun & memakai AdMob | Data yang dikumpulkan (email akun; data keuangan untuk backup/sync; pesan masukan + email akun + info HP opsional; laporan error worker), tujuan (fungsi app & dukungan), tidak dijual/dibagikan, HTTPS, AdMob/UMP, masa simpan, cara hapus, kontak |
+| `/product/targetin/delete-account` | App bisa membuat akun → wajib ada jalur hapus di luar app | Langkah di app (Pengaturan → Hapus akun → ketik `HAPUS`), jalur manual via email bagi yang sudah tidak punya app, data yang dihapus (akun, data tersinkron, keluarga yang hanya beranggotakan dirinya, laporan masukan) vs yang tidak (data lokal di HP) |
 
 - **Sumber kebenaran isi:** `TargetIn/CONTEXT.md` (§J Feedback, §Dompet, sinkronisasi Supabase) dan teks Kebijakan Privasi di app (`SettingsScreen.kt`). Halaman web wajib konsisten dengan keduanya.
 - **Status:** halaman dibuat di `app/pages/targetin/privacy.vue` & `hapus-akun.vue` (prerender di `nuxt.config.ts`), `public/app-ads.txt` berisi publisher AdMob TargetIn.
 - **Diputuskan (2026-12-15):** email kontak privasi/hapus akun = `skuadproduction@gmail.com` (publik di halaman). Permintaan hapus via email diproses maks. 30 hari, verifikasi dari alamat pengirim = email akun Google.
 - **Masa simpan:** data akun & laporan masukan disimpan sampai akun dihapus (belum ada penghapusan otomatis berkala).
+- **Pindah rute (2026-12-16):** `/targetin/privacy` → `/product/targetin/privacy`, `/targetin/hapus-akun` → `/product/targetin/delete-account`. Aman karena URL lama belum tayang & belum didaftarkan di Play Console. URL yang didaftarkan ke Play = versi default (Indonesia, tanpa `?lang`).
+
+---
+
+## 7. Struktur Situs, Bahasa, Tema & Brand (Disepakati 2026-12-16)
+
+### A. Peta Rute
+| Rute | Isi | Render | Navigasi publik |
+| :--- | :--- | :--- | :--- |
+| `/` | Beranda: hero, 3 pilar, kartu produk, ajakan gabung Discord (`https://bit.ly/joinSKUAD`) | prerender | ya |
+| `/about` | Cerita SKUAD (SKumpulan Arek Dolan), visi, kontak | prerender | ya |
+| `/product` | Daftar produk | prerender | ya |
+| `/product/<produk>` | Halaman produk (mis. `targetin`: deskripsi, status "Uji coba tertutup", tautan legal) | prerender | via `/product` |
+| `/product/<produk>/privacy` · `/product/<produk>/delete-account` | Halaman legal per produk | prerender | footer |
+| `/trial/showcase` | Beranda komunitas lama (data contoh) | prerender | **tidak** |
+| `/trial/library` | Showcase Library lama (`/about` lama) | prerender | **tidak** |
+| `/trial/admin` | Admin SPA lama | `ssr: false` | **tidak** |
+
+- Produk = folder statis `app/pages/product/<produk>/` (bukan rute dinamis `[slug]`), agar SSG GitHub Pages tidak perlu daftar prerender manual.
+- **Invarian Demo Jujur:** semua `/trial/**` wajib berlabel "DEMO — data contoh", ber-`noindex`, di-`Disallow: /trial/` pada `public/robots.txt`, dan tidak ditautkan dari navigasi/footer publik. Data karangan (`app/data/communityFallback.ts`) dilarang tampil di luar `/trial/**`.
+
+### B. Bahasa (i18n)
+- Locale: `id` (default) dan `en`. **Path/slug sama untuk semua bahasa**; hanya isi yang berganti.
+- Pemilihan bahasa lewat query `?lang=id|en`. Urutan prioritas: `?lang` di URL → pilihan tersimpan (cookie) → bahasa browser (otomatis) → `id`.
+- Ganti bahasa dari tombol ID/EN di header memperbarui `?lang` di URL (tautan bisa dibagikan) dan menyimpan pilihan.
+- `/trial/**` hanya bahasa Indonesia (di luar i18n).
+- Halaman legal tersedia dua bahasa; **versi Indonesia yang berlaku** bila ada perbedaan (dinyatakan di halaman). Setiap perubahan isi legal wajib diperbarui di kedua bahasa dalam commit yang sama.
+- **Trade-off yang diterima pengguna:** HTML hasil `npm run generate` selalu berbahasa Indonesia; versi `en` baru tampil setelah JavaScript jalan (sekilas teks Indonesia muncul dulu), dan SEO berbahasa Inggris lemah.
+
+### C. Tema
+- Mode terang & gelap, tombol ganti tema di header (`@nuxtjs/color-mode`, sudah terpasang; default ikut sistem).
+
+### D. Brand
+- Nama: **SKUAD Production** (SKUAD = SKumpulan Arek Dolan). Domain `skuadolan.github.io` sementara; custom domain ditunda.
+- 3 pilar: **IT · Game · Explorer**.
+- Logo: "Stik Berkacamata" — stik game navy berkacamata ski oranye; lensa kiri prompt `>_` (IT & Game), lensa kanan bukit hijau + matahari (Explorer). Sumber desain: https://claude.ai/artifact/1Q81tp7FwZpP4JSrJKkfUJ (artboard "Logo final").
+- Palet: navy `#1F2E44`, oranye `#EE7F22`, hijau `#2E9E6B`, biru `#3B6FD8`, kuning `#FFC23C`, krem `#FFF8EF`. Oranye & kuning **bukan** untuk teks di atas latar terang (kontras < 4.5:1). Font: Space Grotesk (judul), Inter (isi).
+- Wordmark "SKUAD Production" di header = teks HTML, bukan bagian dari gambar logo.
+- Rotasi logo (diputuskan 2026-12-16): **ikon kecil tegak** (favicon, apple-touch-icon, logo header; header hanya miring 10° saat hover/fokus, mati bila `prefers-reduced-motion`). **Ilustrasi besar miring 10°** (hero beranda, kartu logo di `/about`, halaman error/404). Momen santai lain boleh memakai versi miring; jangan untuk aset ukuran kecil (≤ 64px) atau aset resmi seperti pendaftaran merek, yang memakai versi tegak.
+- Ikon produk disalin dari repo produk masing-masing, mis. `TargetIn/docs/brand/targetin-icon.svg` → `public/products/targetin/icon.svg`. Jangan menggambar ulang ikon produk di repo ini.
+
+### E. Di Luar Lingkup (siklus ini)
+Supabase/BaaS untuk konten publik, event, profil anggota, statistik, artikel, FAQ; custom domain; logo wordmark untuk merchandise (perlu text-to-path).

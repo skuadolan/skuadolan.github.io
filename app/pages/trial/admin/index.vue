@@ -1,4 +1,5 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'trial' })
 import AppButton from '~/components/ui/AppButton.vue'
 import AppCard from '~/components/ui/AppCard.vue'
 
@@ -29,7 +30,7 @@ const refreshTimestamp = () => {
         </div>
         <h1 class="text-3xl font-extrabold tracking-tight">Admin Dashboard</h1>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Rute ini dikonfigurasi melalui <code>routeRules: { '/admin/**': { ssr: false } }</code> sebagai Client-Side Rendering murni.
+          Rute ini dikonfigurasi melalui <code>routeRules: { '/trial/admin/**': { ssr: false } }</code> sebagai Client-Side Rendering murni.
         </p>
       </div>
 

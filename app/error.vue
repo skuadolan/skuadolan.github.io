@@ -1,35 +1,38 @@
 <script setup lang="ts">
 import type { NuxtError } from 'nuxt/app'
-import AppButton from '~/components/ui/AppButton.vue'
+import { ROUTES } from '~/utils/site'
 
 const props = defineProps<{
   error: NuxtError
 }>()
 
-const handleError = () => clearError({ redirect: '/' })
+const { locale, t } = useSiteLocale()
+useHead({ htmlAttrs: { lang: locale } })
+
+const isNotFound = computed(() => props.error.statusCode === 404)
+const title = computed(() => isNotFound.value ? t.value.error.notFoundTitle : t.value.error.serverTitle)
+const text = computed(() => isNotFound.value ? t.value.error.notFoundText : t.value.error.serverText)
+useSeoMeta({ title: () => `${props.error.statusCode || 500} · SKUAD Production`, robots: 'noindex' })
+
+const handleError = () => clearError({ redirect: ROUTES.home })
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
-    <div class="max-w-md w-full text-center space-y-5 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 shadow-lg">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-danger/10 text-danger font-extrabold text-2xl font-mono">
-        {{ props.error.statusCode || 500 }}
+  <main class="flex min-h-screen items-center justify-center bg-brand-cream p-6 font-body text-brand-body dark:bg-brand-night dark:text-brand-body-dark">
+    <div class="w-full max-w-md text-center">
+      <div class="mx-auto w-56 rounded-[32px] bg-brand-yellow-tint p-8 dark:bg-brand-cream">
+        <img src="/logo-mark.svg" alt="" width="160" height="102" class="h-auto w-full rotate-[10deg]">
       </div>
-      <h1 class="text-2xl font-bold tracking-tight">
-        {{ props.error.statusCode === 404 ? 'Halaman Tidak Ditemukan' : 'Terjadi Kesalahan Server' }}
-      </h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">
-        {{ props.error.statusMessage || props.error.message || 'Halaman yang kamu tuju mengalami kendala atau tidak tersedia.' }}
-      </p>
-      <div class="pt-2">
-        <AppButton
-          variant="primary"
-          size="md"
-          @click="handleError"
-        >
-          Kembali ke Beranda
-        </AppButton>
-      </div>
+      <p class="mt-8 font-display text-lg font-bold text-brand-game-ink dark:text-brand-game-ink-dark">{{ props.error.statusCode || 500 }}</p>
+      <h1 class="mt-1 font-display text-[36px] font-bold leading-tight text-brand-navy dark:text-brand-cream-text">{{ title }}</h1>
+      <p class="mt-3 text-base leading-relaxed">{{ text }}</p>
+      <button
+        type="button"
+        class="mt-8 inline-flex h-[52px] items-center justify-center rounded-full bg-brand-orange px-6 text-[15px] font-bold text-brand-navy transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+        @click="handleError"
+      >
+        {{ t.error.backHome }}
+      </button>
     </div>
-  </div>
+  </main>
 </template>

@@ -9,7 +9,7 @@ describe('Pinia App Store', () => {
 
   it('harus memiliki state default yang benar', () => {
     const store = useAppStore()
-    expect(store.appName).toBe('Nuxt Frontend Template')
+    expect(store.appName).toBe('SKUAD Production')
     expect(store.counter).toBe(0)
     expect(store.isSidebarOpen).toBe(false)
   })

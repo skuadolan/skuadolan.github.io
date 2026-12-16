@@ -1,61 +1,71 @@
 <script setup lang="ts">
-import ShowcaseSwiperSection from '~/components/showcase/SwiperSection.vue'
-import ShowcaseTailwindSection from '~/components/showcase/TailwindSection.vue'
-import ShowcaseHeadlessSection from '~/components/showcase/HeadlessSection.vue'
-import ShowcaseVueUseSection from '~/components/showcase/VueUseSection.vue'
-import ShowcasePiniaSection from '~/components/showcase/PiniaSection.vue'
-import ShowcasePluginsSection from '~/components/showcase/PluginsSection.vue'
-import ShowcaseZodSection from '~/components/showcase/ZodSection.vue'
-import ShowcaseAxiosSection from '~/components/showcase/AxiosSection.vue'
+import ButtonLink from '~/components/site/ButtonLink.vue'
+import PillarGrid from '~/components/site/PillarGrid.vue'
+import { CONTACT_EMAIL, DISCORD_URL } from '~/utils/site'
+
+const { t } = useSiteLocale()
 
 useSeoMeta({
-  title: 'Showcase Library | Nuxt Frontend Template',
-  description: 'Showcase package dan fitur pada template Nuxt 4: Tailwind CSS, Pinia, VueUse, Headless UI, dan lainnya.',
-  ogTitle: 'Showcase Library | Nuxt Frontend Template',
-  ogDescription: 'Jelajahi arsitektur modular dan komponen yang terintegrasi pada template Nuxt 4.',
-  ogType: 'website',
-  twitterCard: 'summary'
+  title: () => t.value.about.seoTitle,
+  description: () => t.value.about.seoDescription,
+  ogTitle: () => t.value.about.seoTitle,
+  ogType: 'website'
 })
+
+const values = computed(() => [
+  { title: t.value.values.privacyTitle, text: t.value.values.privacyText },
+  { title: t.value.values.openTitle, text: t.value.values.openText },
+  { title: t.value.values.planTitle, text: t.value.values.planText }
+])
 </script>
 
 <template>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-    <!-- Header Showcase -->
-    <header class="text-center space-y-3">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
-        <Icon name="heroicons:sparkles-20-solid" class="w-4 h-4 text-warning" />
-        Halaman Rute /about (Modular Architecture)
+  <div>
+    <section class="mx-auto max-w-[1120px] px-6 pb-14 pt-10">
+      <p class="font-display text-lg font-bold text-brand-game-ink dark:text-brand-game-ink-dark">{{ t.about.label }}</p>
+      <h1 class="mt-2 font-display text-[40px] font-bold leading-tight text-brand-navy dark:text-brand-cream-text md:text-[52px]">{{ t.about.title }}</h1>
+      <p class="mt-4 max-w-[46rem] text-lg leading-relaxed">{{ t.about.lead }}</p>
+
+      <div class="mt-10 grid items-center gap-8 rounded-3xl bg-white p-8 dark:bg-brand-night-card md:grid-cols-[220px_1fr]">
+        <div class="rounded-3xl bg-brand-yellow-tint p-6 dark:bg-brand-cream">
+          <img src="/logo-mark.svg" alt="" width="172" height="110" class="h-auto w-full rotate-[10deg]">
+        </div>
+        <div>
+          <h2 class="font-display text-[26px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.about.logoTitle }}</h2>
+          <p class="mt-2 text-base leading-relaxed">{{ t.about.logoText }}</p>
+        </div>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-        Showcase Seluruh Library & Package
-      </h1>
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400">
-        Seluruh fitur di bawah telah didekomposisi ke dalam subkomponen modular di <code>app/components/showcase/</code> sesuai standar SDLC.
-      </p>
-    </header>
+    </section>
 
-    <!-- 1. Swiper Carousel -->
-    <ShowcaseSwiperSection />
+    <section class="bg-white py-14 dark:bg-brand-night-card" aria-labelledby="pillars-title">
+      <div class="mx-auto max-w-[1120px] px-6">
+        <h2 id="pillars-title" class="mb-8 font-display text-[34px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.pillars.title }}</h2>
+        <PillarGrid />
+      </div>
+    </section>
 
-    <!-- 2. Tailwind CSS & Bootstrap Color Palette -->
-    <ShowcaseTailwindSection />
+    <section class="mx-auto max-w-[1120px] px-6 py-14" aria-labelledby="values-title">
+      <h2 id="values-title" class="mb-8 font-display text-[34px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.about.valuesTitle }}</h2>
+      <ul class="grid gap-6 md:grid-cols-3" role="list">
+        <li v-for="value in values" :key="value.title" class="rounded-3xl border border-[#EADFCF] bg-white p-7 dark:border-brand-night-line dark:bg-brand-night-card">
+          <h3 class="font-display text-xl font-bold text-brand-navy dark:text-brand-cream-text">{{ value.title }}</h3>
+          <p class="mt-2 text-base leading-relaxed">{{ value.text }}</p>
+        </li>
+      </ul>
+    </section>
 
-    <!-- 3. Headless UI Interactive Components -->
-    <ShowcaseHeadlessSection />
-
-    <!-- 4. VueUse Utilities & Nuxt Icon (SSR Safe) -->
-    <ShowcaseVueUseSection />
-
-    <!-- 5. Pinia State Management -->
-    <ShowcasePiniaSection />
-
-    <!-- 6. SweetAlert2 & Day.js -->
-    <ShowcasePluginsSection />
-
-    <!-- 7. Zod Form Validation -->
-    <ShowcaseZodSection />
-
-    <!-- 8. Axios HTTP Client -->
-    <ShowcaseAxiosSection />
+    <section class="mx-auto max-w-[1120px] px-6 pb-20">
+      <div class="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-brand-navy p-8 text-brand-cream-text md:p-10">
+        <div>
+          <h2 class="font-display text-[30px] font-bold text-white">{{ t.about.contactTitle }}</h2>
+          <p class="mt-2 text-base">
+            {{ t.about.contactBefore }}
+            <a :href="`mailto:${CONTACT_EMAIL}`" class="font-semibold text-white underline underline-offset-4">{{ CONTACT_EMAIL }}</a>
+            {{ t.about.contactAfter }}
+          </p>
+        </div>
+        <ButtonLink :to="DISCORD_URL" variant="orange">{{ t.common.joinDiscord }}</ButtonLink>
+      </div>
+    </section>
   </div>
 </template>
