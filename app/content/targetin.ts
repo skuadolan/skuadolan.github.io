@@ -50,14 +50,16 @@ export const PRIVACY: Record<Locale, PrivacyContent> = {
     seoDescription: 'Data apa yang dikumpulkan aplikasi TargetIn, untuk apa, dan cara menghapusnya.',
     breadcrumb: 'Kebijakan Privasi',
     title: 'Kebijakan Privasi TargetIn',
-    intro: 'Aplikasi Android TargetIn oleh SKUAD Production. Terakhir diperbarui 15 Desember 2026.',
+    intro: 'Aplikasi Android TargetIn oleh SKUAD Production. Terakhir diperbarui 17 Desember 2026.',
     governing: 'Tersedia dalam Bahasa Indonesia dan English. Jika ada perbedaan, versi Bahasa Indonesia yang berlaku.',
     sections: [
       {
         title: '1. Data yang disimpan',
         items: [
           'Tanpa login (mode tamu): semua catatan keuangan hanya tersimpan di HP kamu dan tidak dikirim ke server.',
-          'Login dengan Google: kami menerima nama dan email akun Google-mu. Catatan keuangan (transaksi, target, tagihan, hutang, dompet, simulasi) dicadangkan dan disinkronkan ke server TargetIn agar bisa dipulihkan di HP lain.',
+          'Daftar/masuk dengan email: kami menerima nama, email, dan kata sandi. Kata sandi disimpan ter-hash oleh Supabase Auth, jadi kami tidak bisa melihatnya.',
+          'Login dengan Google: kami menerima nama dan email akun Google-mu.',
+          'Setelah masuk (email atau Google), catatan keuangan (transaksi, target, tagihan, hutang, dompet, simulasi) dicadangkan dan disinkronkan ke server TargetIn agar bisa dipulihkan di HP lain.',
           'Fitur Keluarga: hanya nama tampilan dan angka Free Budget yang dibagikan ke anggota keluargamu. Transaksi tidak dibagikan.',
           'Masukan & laporan bug: isi pesan, email akunmu, dan info HP (versi app, versi Android, model HP) jika kamu centang. Hanya terkirim saat kamu menekan Kirim.',
           'Laporan error otomatis: jika pengingat latar belakang gagal, app mengirim jenis error, potongan stack trace, dan model HP. Tidak berisi data keuangan.'
@@ -77,6 +79,7 @@ export const PRIVACY: Record<Locale, PrivacyContent> = {
         items: [
           'Supabase: penyedia server dan database TargetIn. Setiap akun hanya bisa membaca datanya sendiri (Row Level Security).',
           'Google: login Google dan iklan AdMob.',
+          'Brevo: mengirim email konfirmasi pendaftaran dan atur ulang kata sandi; hanya menerima alamat email dan isi email tersebut.',
           'Discord: masukan dan laporan error diteruskan ke kanal privat tim pengembang.',
           'Semua pengiriman data memakai koneksi terenkripsi (HTTPS).'
         ]
@@ -114,14 +117,16 @@ export const PRIVACY: Record<Locale, PrivacyContent> = {
     seoDescription: 'What data the TargetIn app collects, why, and how to delete it.',
     breadcrumb: 'Privacy Policy',
     title: 'TargetIn Privacy Policy',
-    intro: 'TargetIn Android app by SKUAD Production. Last updated December 15, 2026.',
+    intro: 'TargetIn Android app by SKUAD Production. Last updated December 17, 2026.',
     governing: 'Available in Bahasa Indonesia and English. If the versions differ, the Bahasa Indonesia version prevails.',
     sections: [
       {
         title: '1. Data we store',
         items: [
           'Without signing in (guest mode): all financial records stay on your phone only and are never sent to a server.',
-          'Signing in with Google: we receive your Google account name and email. Financial records (transactions, goals, bills, debts, wallets, simulations) are backed up and synced to the TargetIn server so you can restore them on another phone.',
+          'Signing up or in with email: we receive your name, email, and password. The password is stored hashed by Supabase Auth, so we cannot see it.',
+          'Signing in with Google: we receive your Google account name and email.',
+          'Once signed in (email or Google), financial records (transactions, goals, bills, debts, wallets, simulations) are backed up and synced to the TargetIn server so you can restore them on another phone.',
           'Family feature: only your display name and Free Budget figure are shared with your family members. Transactions are not shared.',
           'Feedback & bug reports: the message, your account email, and phone info (app version, Android version, phone model) if you tick the box. Sent only when you tap Send.',
           'Automatic error reports: if a background reminder fails, the app sends the error type, a stack trace excerpt, and the phone model. No financial data is included.'
@@ -141,6 +146,7 @@ export const PRIVACY: Record<Locale, PrivacyContent> = {
         items: [
           'Supabase: TargetIn’s server and database provider. Each account can read only its own data (Row Level Security).',
           'Google: Google sign-in and AdMob ads.',
+          'Brevo: sends sign-up confirmation and password reset emails; receives only the email address and that email’s content.',
           'Discord: feedback and error reports are forwarded to the development team’s private channel.',
           'All data is sent over encrypted connections (HTTPS).'
         ]
@@ -185,17 +191,17 @@ export const DELETE_ACCOUNT: Record<Locale, DeleteAccountContent> = {
     governing: 'Tersedia dalam Bahasa Indonesia dan English. Jika ada perbedaan, versi Bahasa Indonesia yang berlaku.',
     appTitle: 'Cara 1: Lewat aplikasi (langsung)',
     appSteps: [
-      'Buka TargetIn dan pastikan kamu masuk dengan akun Google yang ingin dihapus.',
+      'Buka TargetIn dan pastikan kamu masuk dengan akun (Google atau email) yang ingin dihapus.',
       'Buka Pengaturan, gulir ke paling bawah, lalu pilih Hapus akun.',
       'Ketik HAPUS, lalu konfirmasi. Data di server dan di HP itu langsung dihapus.'
     ],
     emailTitle: 'Cara 2: Lewat email (jika app sudah tidak terpasang)',
     emailSubject: 'Hapus akun TargetIn',
     emailBefore: 'Kirim email ke',
-    emailAfter: 'dengan judul "Hapus akun TargetIn", dari alamat email akun Google yang dipakai di TargetIn. Kami memakai alamat pengirim untuk memastikan permintaan datang dari pemilik akun, lalu menghapus akun dan datanya paling lambat 30 hari sejak email diterima, dan membalas setelah selesai.',
+    emailAfter: 'dengan judul "Hapus akun TargetIn", dari alamat email akun TargetIn-mu (email Google atau email yang kamu daftarkan). Kami memakai alamat pengirim untuk memastikan permintaan datang dari pemilik akun, lalu menghapus akun dan datanya paling lambat 30 hari sejak email diterima, dan membalas setelah selesai.',
     deletedTitle: 'Data yang dihapus',
     deleted: [
-      'Akun TargetIn (login Google) kamu.',
+      'Akun TargetIn kamu (login Google atau email + kata sandi).',
       'Semua catatan keuangan yang tersinkron ke server: transaksi, target, tagihan, hutang, dompet, dan simulasi.',
       'Keanggotaan keluarga. Keluarga yang hanya beranggotakan kamu ikut dihapus.',
       'Laporan masukan yang pernah kamu kirim.'
@@ -217,17 +223,17 @@ export const DELETE_ACCOUNT: Record<Locale, DeleteAccountContent> = {
     governing: 'Available in Bahasa Indonesia and English. If the versions differ, the Bahasa Indonesia version prevails.',
     appTitle: 'Option 1: In the app (immediate)',
     appSteps: [
-      'Open TargetIn and make sure you are signed in with the Google account you want to delete.',
+      'Open TargetIn and make sure you are signed in with the account (Google or email) you want to delete.',
       'Open Settings (Pengaturan), scroll to the bottom, and choose Delete account (Hapus akun).',
       'Type HAPUS, then confirm. Data on the server and on that phone is deleted right away.'
     ],
     emailTitle: 'Option 2: By email (if the app is no longer installed)',
     emailSubject: 'Hapus akun TargetIn',
     emailBefore: 'Send an email to',
-    emailAfter: 'with the subject "Hapus akun TargetIn", from the Google account email you use in TargetIn. We use the sender address to confirm the request comes from the account owner, then delete the account and its data within 30 days of receiving the email, and reply once it is done.',
+    emailAfter: 'with the subject "Hapus akun TargetIn", from your TargetIn account email (your Google email or the email you signed up with). We use the sender address to confirm the request comes from the account owner, then delete the account and its data within 30 days of receiving the email, and reply once it is done.',
     deletedTitle: 'Data that is deleted',
     deleted: [
-      'Your TargetIn account (Google sign-in).',
+      'Your TargetIn account (Google sign-in or email + password).',
       'All financial records synced to the server: transactions, goals, bills, debts, wallets, and simulations.',
       'Your family memberships. A family whose only member is you is deleted too.',
       'Any feedback reports you have sent.'
