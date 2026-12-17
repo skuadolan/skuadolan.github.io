@@ -47,9 +47,10 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 ## Halaman penguji `/product/targetin/tester` (2026-12-17)
 - [x] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor) — 2026-12-17, RPC 200, tabel 401 untuk anon, CORS ok
 - [x] GitHub repo → Settings → Secrets and variables → Actions → **Variables** (2026-12-17): `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
-- [ ] Merge `feat/targetin-tester-page` → `main` (branch sudah di-push 2026-12-17), cek `/product/targetin/tester/` tampil angka live (sekarang 404 sampai merge)
+- [x] Merge `feat/targetin-tester-page` → `main` (PR #3, 2026-12-17): `/product/targetin/tester/` 200, angka live dari Supabase prod tampil
 - [ ] Promosi baru setelah: Google Grup di Alpha disetujui + publishing status OAuth `In production` (lihat `TargetIn/TODO.md` §1)
-- [ ] Merge `chore/google-site-verification` → `main` (file `public/google8055a7cbe624bfd3.html`, jangan dihapus walau sudah terverifikasi), cek `https://skuadolan.github.io/google8055a7cbe624bfd3.html` 200 → Search Console **Verifikasi**
+- [x] Merge `chore/google-site-verification` → `main` (PR #4, 2026-12-17; file `public/google8055a7cbe624bfd3.html` 200, **jangan dihapus**) → Search Console terverifikasi
+- [ ] ≥ 2026-12-18 malam (24 jam): OAuth Branding → "I have fixed the issues" → Proceed → Publish app (lihat `TargetIn/TODO.md` §1)
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
 
 ## Ide nanti (bukan siklus ini, fokus sekarang: halaman penguji)
