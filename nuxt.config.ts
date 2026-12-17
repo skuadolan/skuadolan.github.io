@@ -85,7 +85,10 @@ export default defineNuxtConfig({
     public: {
       apiBase: validatedApiBase,
       supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL || '',
-      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || ''
+      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || '',
+      // Supabase TargetIn: hanya RPC publik tester_stats() untuk /product/targetin/tester (publishable key = publik)
+      targetinSupabaseUrl: process.env.NUXT_PUBLIC_TARGETIN_SUPABASE_URL || '',
+      targetinSupabasePublishableKey: process.env.NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY || ''
     }
   },
 
@@ -104,6 +107,7 @@ export default defineNuxtConfig({
     '/about': { prerender: true },
     '/product': { prerender: true },
     '/product/targetin': { prerender: true },
+    '/product/targetin/tester': { prerender: true },
     // Halaman legal TargetIn (wajib publik untuk Google Play)
     '/product/targetin/privacy': { prerender: true },
     '/product/targetin/delete-account': { prerender: true },

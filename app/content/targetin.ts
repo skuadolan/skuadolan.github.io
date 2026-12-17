@@ -247,3 +247,23 @@ export const DELETE_ACCOUNT: Record<Locale, DeleteAccountContent> = {
     seeAlsoLink: 'TargetIn Privacy Policy'
   }
 }
+
+/**
+ * Program penguji tertutup (Google Play, track Alpha). Nilai cadangan statis: dipakai bila
+ * RPC `tester_stats()` Supabase TargetIn tidak dikonfigurasi/gagal (CONTEXT.md §7E). Update lalu deploy:
+ * - `optedIn`: angka "Penguji" di Dasbor Play Console (tidak bisa dibaca otomatis).
+ * - `required`: syarat minimum Google; `max`: target kursi (lewat dari ini tetap boleh bergabung).
+ * - `testingStart`: isi ISO saat penguji opt-in mencapai `required`; sebelum itu `null`.
+ * - Reset tampilan: `optedIn: 0` dan `testingStart: null`.
+ */
+export const TESTER_PROGRAM = {
+  devStart: '2026-10-14T00:00:00+07:00',
+  optedIn: 0,
+  required: 12,
+  max: 21,
+  testingDays: 14,
+  testingStart: null as string | null,
+  groupUrl: 'https://groups.google.com/g/skuad-production',
+  optInUrl: 'https://play.google.com/apps/testing/com.skuadproduction.targetin.app',
+  storeUrl: 'https://play.google.com/store/apps/details?id=com.skuadproduction.targetin.app'
+} as const

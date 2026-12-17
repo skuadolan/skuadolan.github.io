@@ -8,5 +8,6 @@ export const ROUTES = {
   products: '/product',
   targetin: '/product/targetin',
   targetinPrivacy: '/product/targetin/privacy',
-  targetinDeleteAccount: '/product/targetin/delete-account'
+  targetinDeleteAccount: '/product/targetin/delete-account',
+  targetinTester: '/product/targetin/tester'
 } as const
