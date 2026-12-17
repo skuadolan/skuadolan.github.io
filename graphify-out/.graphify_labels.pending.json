@@ -1,6 +1,6 @@
 {
   "0": "community.ts",
-  "1": "AppButton.vue",
+  "1": "ui.ts",
   "2": "SiteHeader.vue",
   "3": "package.json",
   "4": "ZodSection.vue",
@@ -14,12 +14,12 @@
   "12": "TODO — skuadolan.github.io (halaman legal TargetIn)",
   "13": "tsconfig.json",
   "14": "app.vue",
-  "15": "ui.ts",
-  "16": "devDependencies",
-  "17": "EventCard.vue",
-  "18": "AppCard.vue",
-  "19": "AppModal.vue",
-  "20": "JoinModal.vue",
-  "21": "HeadlessSection.vue",
-  "22": "ButtonLink.vue"
+  "15": "tester.vue",
+  "16": "cn",
+  "17": "AppInput.vue",
+  "18": "AppButton.vue",
+  "19": "EventCard.vue",
+  "20": "AppModal.vue",
+  "21": "navigation.ts",
+  "22": "JoinModal.vue"
 }
