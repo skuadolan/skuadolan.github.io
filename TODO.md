@@ -49,6 +49,7 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 - [x] GitHub repo → Settings → Secrets and variables → Actions → **Variables** (2026-12-17): `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
 - [ ] Merge `feat/targetin-tester-page` → `main` (branch sudah di-push 2026-12-17), cek `/product/targetin/tester/` tampil angka live (sekarang 404 sampai merge)
 - [ ] Promosi baru setelah: Google Grup di Alpha disetujui + publishing status OAuth `In production` (lihat `TargetIn/TODO.md` §1)
+- [ ] Merge `chore/google-site-verification` → `main` (file `public/google8055a7cbe624bfd3.html`, jangan dihapus walau sudah terverifikasi), cek `https://skuadolan.github.io/google8055a7cbe624bfd3.html` 200 → Search Console **Verifikasi**
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
 
 ## Ide nanti (bukan siklus ini, fokus sekarang: halaman penguji)
