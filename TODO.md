@@ -45,7 +45,7 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 
 
 ## Halaman penguji `/product/targetin/tester` (2026-12-17)
-- [ ] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor)
+- [x] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor) — 2026-12-17, RPC 200, tabel 401 untuk anon, CORS ok
 - [ ] GitHub repo → Settings → Secrets and variables → Actions → **Variables**: `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
 - [ ] Merge `feat/targetin-tester-page` → `main`, cek `/product/targetin/tester/` tampil angka live
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
