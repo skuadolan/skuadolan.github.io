@@ -4,6 +4,7 @@ import ButtonLink from '~/components/site/ButtonLink.vue'
 import { TESTER_PROGRAM } from '~/content/targetin'
 import { addDays, splitDuration } from '~/utils/countdown'
 import { getTesterProgress } from '~/utils/testerProgress'
+import { toValidIso } from '~/utils/testerStats'
 import { ROUTES } from '~/utils/site'
 
 const { t, locale } = useSiteLocale()
@@ -75,7 +76,11 @@ const cardStyle = (index: number) => {
 }
 
 const devStartMs = new Date(TESTER_PROGRAM.devStart).getTime()
-const testingEndMs = TESTER_PROGRAM.testingStart ? addDays(TESTER_PROGRAM.testingStart, TESTER_PROGRAM.testingDays) : null
+
+// Angka live dari Supabase (override manual ?? hitungan otomatis); gagal/tanpa env = nilai statis
+const { stats } = useTesterStats()
+const testingStartIso = computed(() => toValidIso(stats.value?.testing_start) ?? TESTER_PROGRAM.testingStart)
+const testingEndMs = computed(() => testingStartIso.value ? addDays(testingStartIso.value, TESTER_PROGRAM.testingDays) : null)
 
 const pad = (value: number) => String(value).padStart(2, '0')
 const toTiles = (ms: number | null) => {
@@ -89,16 +94,20 @@ const toTiles = (ms: number | null) => {
 }
 
 const devTiles = computed(() => toTiles(now.value === null ? null : now.value - devStartMs))
-const countdownTiles = computed(() => toTiles(now.value === null || testingEndMs === null ? null : testingEndMs - now.value))
-const isTestingDone = computed(() => testingEndMs !== null && now.value !== null && now.value >= testingEndMs)
+const countdownTiles = computed(() => toTiles(now.value === null || testingEndMs.value === null ? null : testingEndMs.value - now.value))
+const isTestingDone = computed(() => testingEndMs.value !== null && now.value !== null && now.value >= testingEndMs.value)
 
-const testers = getTesterProgress(TESTER_PROGRAM.optedIn, TESTER_PROGRAM.required, TESTER_PROGRAM.max)
+const testers = computed(() => getTesterProgress(stats.value?.testers ?? TESTER_PROGRAM.optedIn, TESTER_PROGRAM.required, TESTER_PROGRAM.max))
 const testersText = computed(() => {
-  const n = String(testers.left)
-  if (testers.phase === 'needMore') return t.value.tester.testersNeeded.replace('{n}', n)
-  if (testers.phase === 'openSeats') return t.value.tester.testersSeats.replace('{n}', n)
+  const n = String(testers.value.left)
+  if (testers.value.phase === 'needMore') return t.value.tester.testersNeeded.replace('{n}', n)
+  if (testers.value.phase === 'openSeats') return t.value.tester.testersSeats.replace('{n}', n)
   return t.value.tester.testersDone
 })
+const testersSourceNote = computed(() => stats.value?.source === 'auto' ? t.value.tester.sourceAuto : t.value.tester.updatedNote)
+const liveStatsText = computed(() => stats.value
+  ? t.value.tester.liveStats.replace('{confirmed}', String(stats.value.confirmed_accounts)).replace('{active}', String(stats.value.active_24h))
+  : null)
 
 const steps = computed(() => [
   { title: t.value.tester.step1Title, text: t.value.tester.step1Text, action: t.value.tester.step1Action, to: TESTER_PROGRAM.groupUrl, icon: 'heroicons:user-group-20-solid' },
@@ -111,7 +120,7 @@ const milestones = computed<{ title: string, date: string, status: MilestoneStat
   { title: t.value.tester.milestoneDev, date: monthYear('2026-10-14'), status: 'done' },
   { title: t.value.tester.milestoneInternal, date: monthYear('2026-12-10'), status: 'done' },
   { title: t.value.tester.milestoneClosed, date: monthYear('2026-12-17'), status: isTestingDone.value ? 'done' : 'now' },
-  { title: t.value.tester.milestoneProduction, date: testingEndMs === null ? '–' : monthYear(new Date(testingEndMs).toISOString()), status: isTestingDone.value ? 'now' : 'next' }
+  { title: t.value.tester.milestoneProduction, date: testingEndMs.value === null ? '–' : monthYear(new Date(testingEndMs.value).toISOString()), status: isTestingDone.value ? 'now' : 'next' }
 ])
 const monthYear = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'en' ? 'en-US' : 'id-ID', { month: 'short', year: 'numeric' })
 const statusLabel = (status: MilestoneStatus) =>
@@ -188,6 +197,10 @@ const statusLabel = (status: MilestoneStatus) =>
           <p class="mt-3 text-sm text-brand-body-dark">
             {{ testersText }}
           </p>
+          <p v-if="liveStatsText" class="mt-1 flex items-center gap-1.5 text-xs text-brand-body-dark">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true" />
+            {{ liveStatsText }}
+          </p>
         </div>
 
         <div class="rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10">
@@ -195,7 +208,7 @@ const statusLabel = (status: MilestoneStatus) =>
             <Icon name="heroicons:rocket-launch-20-solid" class="h-5 w-5 text-brand-yellow" aria-hidden="true" />
             {{ t.tester.countdownTitle }}
           </p>
-          <template v-if="TESTER_PROGRAM.testingStart && !isTestingDone">
+          <template v-if="testingStartIso && !isTestingDone">
             <div class="mt-3 grid grid-cols-4 gap-2" aria-hidden="true">
               <div v-for="tile in countdownTiles" :key="tile.label" class="rounded-2xl bg-brand-night/60 px-1 py-3 text-center">
                 <span class="block font-display text-[26px] font-bold tabular-nums leading-none md:text-[30px]">{{ tile.value }}</span>
@@ -208,7 +221,7 @@ const statusLabel = (status: MilestoneStatus) =>
             <span class="font-display text-[40px] font-bold leading-none text-brand-yellow">{{ isTestingDone ? '✓' : TESTER_PROGRAM.testingDays }}</span>
             <span class="text-sm leading-snug text-brand-body-dark">{{ isTestingDone ? t.tester.countdownDone : t.tester.countdownWaiting }}</span>
           </div>
-          <p class="mt-3 text-sm text-brand-body-dark">{{ t.tester.updatedNote }}</p>
+          <p class="mt-3 text-sm text-brand-body-dark">{{ testersSourceNote }}</p>
         </div>
       </div>
     </section>

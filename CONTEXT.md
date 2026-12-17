@@ -102,6 +102,7 @@ Dibutuhkan untuk Google Play Console (formulir Data Safety & kebijakan penghapus
 | `/product` | Daftar produk | prerender | ya |
 | `/product/<produk>` | Halaman produk (mis. `targetin`: deskripsi, status "Uji coba tertutup", tautan legal) | prerender | via `/product` |
 | `/product/<produk>/privacy` · `/product/<produk>/delete-account` | Halaman legal per produk | prerender | footer |
+| `/product/targetin/tester` | Rekrut penguji closed testing: durasi development, progres penguji (min 12, target 21, tetap dibuka lewat 21), hitung mundur 14 hari, 3 langkah gabung (Google Group → opt-in → Play Store), showcase screenshot | prerender | via `/product/targetin` |
 | `/trial/showcase` | Beranda komunitas lama (data contoh) | prerender | **tidak** |
 | `/trial/library` | Showcase Library lama (`/about` lama) | prerender | **tidak** |
 | `/trial/admin` | Admin SPA lama | `ssr: false` | **tidak** |
@@ -130,4 +131,6 @@ Dibutuhkan untuk Google Play Console (formulir Data Safety & kebijakan penghapus
 - Ikon produk disalin dari repo produk masing-masing, mis. `TargetIn/docs/brand/targetin-icon.svg` → `public/products/targetin/icon.svg`. Jangan menggambar ulang ikon produk di repo ini.
 
 ### E. Di Luar Lingkup (siklus ini)
-Supabase/BaaS untuk konten publik, event, profil anggota, statistik, artikel, FAQ; custom domain; logo wordmark untuk merchandise (perlu text-to-path).
+**Pengecualian (disetujui pengguna 2026-12-17):** `/product/targetin/tester` membaca RPC publik `tester_stats()` milik Supabase TargetIn (migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql`), hanya angka (tanpa email/ID), dari browser setelah mount. Env `NUXT_PUBLIC_TARGETIN_SUPABASE_URL` / `NUXT_PUBLIC_TARGETIN_SUPABASE_ANON_KEY` (GitHub repo variables; terpisah dari `NUXT_PUBLIC_SUPABASE_*` milik `/trial/**`). Urutan angka: override manual `public_stats.targetin_testers` (diisi dari Play Console) → hitungan otomatis akun terverifikasi → `TESTER_PROGRAM` statis bila env kosong/RPC gagal. Label mengikuti `source` (`manual`/`auto`) agar angka perkiraan tidak tampil sebagai angka resmi Google.
+
+Selain pengecualian di atas: Supabase/BaaS untuk konten publik, event, profil anggota, statistik, artikel, FAQ; custom domain; logo wordmark untuk merchandise (perlu text-to-path).

@@ -85,7 +85,10 @@ export default defineNuxtConfig({
     public: {
       apiBase: validatedApiBase,
       supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL || '',
-      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || ''
+      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || '',
+      // Supabase TargetIn: hanya RPC publik tester_stats() untuk /product/targetin/tester (anon key = publik)
+      targetinSupabaseUrl: process.env.NUXT_PUBLIC_TARGETIN_SUPABASE_URL || '',
+      targetinSupabaseAnonKey: process.env.NUXT_PUBLIC_TARGETIN_SUPABASE_ANON_KEY || ''
     }
   },
 

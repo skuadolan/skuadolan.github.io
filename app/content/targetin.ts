@@ -249,8 +249,8 @@ export const DELETE_ACCOUNT: Record<Locale, DeleteAccountContent> = {
 }
 
 /**
- * Program penguji tertutup (Google Play, track Alpha). Nilai statis: dibaca saat build,
- * bukan dari server. Update manual lalu deploy:
+ * Program penguji tertutup (Google Play, track Alpha). Nilai cadangan statis: dipakai bila
+ * RPC `tester_stats()` Supabase TargetIn tidak dikonfigurasi/gagal (CONTEXT.md §7E). Update lalu deploy:
  * - `optedIn`: angka "Penguji" di Dasbor Play Console (tidak bisa dibaca otomatis).
  * - `required`: syarat minimum Google; `max`: target kursi (lewat dari ini tetap boleh bergabung).
  * - `testingStart`: isi ISO saat penguji opt-in mencapai `required`; sebelum itu `null`.

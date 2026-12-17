@@ -48,6 +48,9 @@ jobs:
           # For User/Org pages (*.github.io), baseURL defaults to '/'.
           # For Project pages, baseURL defaults to '/<repo>/'.
           NUXT_APP_BASE_URL: ${{ vars.NUXT_APP_BASE_URL }}
+          # Statistik penguji TargetIn (opsional; kosong = angka statis). Anon key publik, jadi vars, bukan secrets.
+          NUXT_PUBLIC_TARGETIN_SUPABASE_URL: ${{ vars.NUXT_PUBLIC_TARGETIN_SUPABASE_URL }}
+          NUXT_PUBLIC_TARGETIN_SUPABASE_ANON_KEY: ${{ vars.NUXT_PUBLIC_TARGETIN_SUPABASE_ANON_KEY }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
