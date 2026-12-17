@@ -31,7 +31,7 @@ Rujukan: `CONTEXT.md` §7. Desain logo: https://claude.ai/artifact/1Q81tp7FwZpP4
 ## Setelah deploy
 - [x] Cek URL publik `/product/targetin/privacy/` & `/product/targetin/delete-account/` → 200 tanpa login (2026-12-16; tanpa `/` di akhir → 301). Versi `?lang=en` belum dicek
 - [x] Cek `app-ads.txt` bisa diakses di root domain (200)
-- [ ] Masukkan kedua URL di Konsol Play → App content (Privacy policy, Delete account) dan Data Safety (URL hapus akun sudah diisi di Data Safety, pakai `/` di akhir)
+- [ ] Masukkan kedua URL di Konsol Play → App content (Privacy policy, Delete account) dan Data Safety (URL hapus akun sudah diisi di Data Safety, pakai `/` di akhir). Kemungkinan sudah: `TargetIn/TODO.md` mencatat semua formulir Konten aplikasi terisi — konfirmasi lalu centang
 - [ ] Update `CONTEXT.md` §6: centang item yang sudah selesai, dan catat alamat email kontak yang dipakai
 
 ## Miss: TargetIn sekarang juga login email + sandi (ditemukan 2026-12-16)
@@ -40,14 +40,15 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 - [x] `/product/targetin/privacy`: tambah "Daftar/masuk dengan email: email, nama, sandi (disimpan ter-hash oleh Supabase Auth, kami tidak bisa melihatnya)"
 - [x] `/product/targetin/privacy`: tambah pemroses pihak ketiga **Brevo** (mengirim email konfirmasi & reset sandi; menerima alamat email) dan **Supabase** (penyimpanan akun & data sinkron)
 - [x] Versi `en` kedua halaman ikut diperbarui
-- [ ] Samakan dengan teks Kebijakan Privasi di app (`TargetIn/.../SettingsScreen.kt`) bila di sana juga hanya menyebut Google
+- [ ] Samakan dengan teks Kebijakan Privasi di app (`TargetIn/.../SettingsScreen.kt` ~1727, masih "Jika login Google…"). Dikerjakan di rilis app 2.5.4: lihat `TargetIn/TODO.md` §3
 - [x] Verifikasi: `npm run typecheck` · `npm run test` · `npm run generate`, lalu commit + push (**hanya setelah pengguna setuju**)
 
 
 ## Halaman penguji `/product/targetin/tester` (2026-12-17)
 - [x] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor) — 2026-12-17, RPC 200, tabel 401 untuk anon, CORS ok
 - [x] GitHub repo → Settings → Secrets and variables → Actions → **Variables** (2026-12-17): `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
-- [ ] Merge `feat/targetin-tester-page` → `main`, cek `/product/targetin/tester/` tampil angka live
+- [ ] Merge `feat/targetin-tester-page` → `main` (branch sudah di-push 2026-12-17), cek `/product/targetin/tester/` tampil angka live (sekarang 404 sampai merge)
+- [ ] Promosi baru setelah: Google Grup di Alpha disetujui + publishing status OAuth `In production` (lihat `TargetIn/TODO.md` §1)
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
 
 ## Ide nanti (bukan siklus ini, fokus sekarang: halaman penguji)
