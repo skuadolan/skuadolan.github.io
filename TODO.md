@@ -46,6 +46,11 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 
 ## Halaman penguji `/product/targetin/tester` (2026-12-17)
 - [x] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor) — 2026-12-17, RPC 200, tabel 401 untuk anon, CORS ok
-- [ ] GitHub repo → Settings → Secrets and variables → Actions → **Variables**: `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
+- [x] GitHub repo → Settings → Secrets and variables → Actions → **Variables** (2026-12-17): `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
 - [ ] Merge `feat/targetin-tester-page` → `main`, cek `/product/targetin/tester/` tampil angka live
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
+
+## Ide nanti (bukan siklus ini, fokus sekarang: halaman penguji)
+Keduanya butuh login Supabase di situs + persetujuan pengecualian baru di `CONTEXT.md` §7E.
+- [ ] **Laporan TargetIn via web:** lihat laporan/riwayat keuangan akun TargetIn dari situs (login email/Google → baca data sendiri lewat RLS `user_id = auth.uid()`). Butuh: halaman login, Google OAuth redirect ke `skuadolan.github.io`, update Kebijakan Privasi. Pengembangan besar.
+- [ ] **Hapus akun mandiri via web:** login → ketik `HAPUS` → RPC `delete_my_account()`. Tidak wajib untuk Play (halaman `/product/targetin/delete-account` + email sudah memenuhi). Cek dulu perilaku app saat akun dihapus dari luar (sesi tidak valid saat sync).
