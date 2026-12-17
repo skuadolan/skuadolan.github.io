@@ -104,6 +104,7 @@ export default defineNuxtConfig({
     '/about': { prerender: true },
     '/product': { prerender: true },
     '/product/targetin': { prerender: true },
+    '/product/targetin/tester': { prerender: true },
     // Halaman legal TargetIn (wajib publik untuk Google Play)
     '/product/targetin/privacy': { prerender: true },
     '/product/targetin/delete-account': { prerender: true },

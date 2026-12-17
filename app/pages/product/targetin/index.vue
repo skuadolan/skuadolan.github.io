@@ -37,7 +37,8 @@ const legalCards = computed(() => [
         <h1 class="mt-3 font-display text-[44px] font-bold leading-tight text-brand-navy dark:text-brand-cream-text md:text-[52px]">TargetIn</h1>
         <p class="mt-2 max-w-[40rem] text-lg leading-relaxed">{{ t.targetin.heroLead }}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <ButtonLink :to="DISCORD_URL" variant="orange">{{ t.targetin.requestAccess }}</ButtonLink>
+          <ButtonLink :to="ROUTES.targetinTester" variant="orange">{{ t.targetin.becomeTester }}</ButtonLink>
+          <ButtonLink :to="DISCORD_URL" variant="navy">{{ t.targetin.requestAccess }}</ButtonLink>
           <ButtonLink :to="`mailto:${CONTACT_EMAIL}`" variant="outline">{{ t.targetin.sendEmail }}</ButtonLink>
         </div>
       </div>
