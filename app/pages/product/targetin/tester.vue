@@ -102,7 +102,7 @@ const testersText = computed(() => {
   const n = String(testers.value.left)
   if (testers.value.phase === 'needMore') return t.value.tester.testersNeeded.replace('{n}', n)
   if (testers.value.phase === 'openSeats') return t.value.tester.testersSeats.replace('{n}', n)
-  return t.value.tester.testersDone
+  return t.value.tester.testersDone.replace('{n}', String(TESTER_PROGRAM.max))
 })
 const testersSourceNote = computed(() => stats.value?.source === 'auto' ? t.value.tester.sourceAuto : t.value.tester.updatedNote)
 const liveStatsText = computed(() => stats.value
@@ -304,7 +304,7 @@ const statusLabel = (status: MilestoneStatus) =>
       <h2 id="steps-title" class="font-display text-[30px] font-bold text-brand-navy dark:text-brand-cream-text">{{ t.tester.stepsTitle }}</h2>
 
       <p v-if="testers.phase === 'full'" class="mt-5 rounded-3xl bg-brand-explorer-tint p-5 font-semibold text-brand-explorer-ink dark:bg-brand-explorer-tint-dark dark:text-brand-explorer-ink-dark" role="status">
-        {{ t.tester.testersFullNote }}
+        {{ t.tester.testersFullNote.replace('{n}', String(TESTER_PROGRAM.max)) }}
       </p>
 
       <div class="mt-5 flex gap-4 rounded-3xl bg-brand-yellow-tint p-5 text-brand-navy dark:bg-brand-yellow-tint-dark dark:text-brand-cream-text" role="note">

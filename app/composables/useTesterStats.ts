@@ -12,12 +12,13 @@ export function useTesterStats() {
 
   onMounted(async () => {
     const url = config.public.targetinSupabaseUrl
-    const key = config.public.targetinSupabaseAnonKey
+    const key = config.public.targetinSupabasePublishableKey
     if (!url || !key) return
     try {
       const response = await $fetch<unknown>(`${url}/rest/v1/rpc/tester_stats`, {
         method: 'POST',
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        // Sama dengan app (FeedbackRepositoryImpl): publishable key hanya di header apikey, bukan Bearer JWT
+        headers: { apikey: key },
         body: {},
         timeout: REQUEST_TIMEOUT_MS
       })
