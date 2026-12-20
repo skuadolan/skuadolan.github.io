@@ -48,9 +48,9 @@ TargetIn 2.5.2 menambah daftar/masuk email + sandi (Supabase Auth, email konfirm
 - [x] Jalankan migration `TargetIn/supabase/migrations/20261222000000_public_stats.sql` di Supabase prod (SQL Editor) — 2026-12-17, RPC 200, tabel 401 untuk anon, CORS ok
 - [x] GitHub repo → Settings → Secrets and variables → Actions → **Variables** (2026-12-17): `NUXT_PUBLIC_TARGETIN_SUPABASE_URL`, `NUXT_PUBLIC_TARGETIN_SUPABASE_PUBLISHABLE_KEY` (sama dengan app TargetIn)
 - [x] Merge `feat/targetin-tester-page` → `main` (PR #3, 2026-12-17): `/product/targetin/tester/` 200, angka live dari Supabase prod tampil
-- [ ] Promosi baru setelah publishing status OAuth `In production` (Google Grup di Alpha sudah dipublikasikan 2026-12-17; lihat `TargetIn/TODO.md` §1)
+- [x] OAuth `In production` (2026-12-20); promosi tinggal menunggu tes login Google akun di luar Test users (lihat `TargetIn/TODO.md` §1)
 - [x] Merge `chore/google-site-verification` → `main` (PR #4, 2026-12-17; file `public/google8055a7cbe624bfd3.html` 200, **jangan dihapus**) → Search Console terverifikasi
-- [ ] ≥ 2026-12-18 malam (24 jam): OAuth Branding → "I have fixed the issues" → Proceed → Publish app (lihat `TargetIn/TODO.md` §1)
+- [ ] **Domain sendiri** sebelum rilis publik: brand verification OAuth menolak `github.io` (2026-12-20). Tambah `public/CNAME`, ganti URL di `nuxt.config.ts`, DNS A 185.199.108–111.153 + CNAME `www`, GitHub Pages custom domain + Enforce HTTPS. File `google8055…html` boleh dihapus setelah pindah
 - [ ] Selama testing: isi `public_stats.targetin_testers` dari Dasbor Play Console (kosong = hitungan otomatis); saat 12 penguji isi `targetin_testing_start` (ISO)
 
 ## Ide nanti (bukan siklus ini, fokus sekarang: halaman penguji)
