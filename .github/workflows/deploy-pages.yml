@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run static typecheck
+        run: npm run typecheck
+
+      - name: Run automated unit tests
+        run: npm run test
+
       - name: Generate static site
         run: |
           if [ -z "$NUXT_APP_BASE_URL" ]; then
